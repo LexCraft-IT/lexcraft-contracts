@@ -5,7 +5,7 @@
   "route": "/extract_citations_spans",
   "max_items": 50,
   "fields": {
-    "about": "What the answers that serve a text gain while the switch is on: the SHA-256 (lower-case hex) of the UTF-8 bytes of the string beside it. With the switch off they are absent.",
+    "about": "What the answers that serve a text gain while the switch is on: the SHA-256 (lower-case hex) of the UTF-8 bytes of the string beside it. Present only while the switch is on and the text holds something of a surface that is on (its notes): absent, there is nothing to ask. In the codes the notes are in article_text (note_nel_testo), and only article_text_sha256 is given.",
     "article_text": "article_text_sha256",
     "testo": "testo_sha256"
   },
