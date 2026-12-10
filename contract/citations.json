@@ -1,0 +1,1078 @@
+{
+  "version": 1,
+  "note": "The citation spans the core gives for a public text it served itself, read by citex (spec §3; G-623, G-626, G-627). The browser sends fingerprints, never a text. Every field may be added to: a reader ignores what it does not know. See contract/README.md.",
+  "contract": "citations/1",
+  "route": "/extract_citations_spans",
+  "max_items": 50,
+  "fields": {
+    "about": "What the answers that serve a text gain while the switch is on: the SHA-256 (lower-case hex) of the UTF-8 bytes of the string beside it. Present only while the switch is on and the text holds something of a surface that is on (its notes): absent, there is nothing to ask. In the codes the notes are in article_text (note_nel_testo), and only article_text_sha256 is given.",
+    "article_text": "article_text_sha256",
+    "testo": "testo_sha256"
+  },
+  "offsets": {
+    "about": "start and end count UTF-16 units (JavaScript's slice) of the text as served, end excluded: text.slice(start, end) is the span's text. projection_start and projection_end count the same units where only \\n is invisible, as the anchors of rule 23. A reader drops, and counts, a span whose text is not the slice.",
+    "unit": "utf-16"
+  },
+  "item_statuses": {
+    "about": "Anything but ready: the reader keeps its own parser's links. pending carries retry_after_ms. unknown: a fingerprint the core never served, or no longer holds. disabled: the switch, or the surface, is off.",
+    "values": [
+      "ready",
+      "pending",
+      "unknown",
+      "too_long",
+      "busy",
+      "unavailable",
+      "disabled"
+    ]
+  },
+  "surfaces": {
+    "about": "note: the «AGGIORNAMENTO (N)» notes, the tail of article_text in the codes, the testo of a note elsewhere.",
+    "values": [
+      "note"
+    ]
+  },
+  "kinds": [
+    "norma",
+    "giurisprudenza",
+    "provvedimento",
+    "rinvio",
+    "generico",
+    "non_fonte"
+  ],
+  "span_statuses": {
+    "about": "resolved: the core read the reference again with the convention and can open it. identified: a complete identity whose text is not served, no link. deduced: a rule named in deduced.rule gave the act, a link. unresolved: found, not resolved, left to the reader with its reason, no link.",
+    "values": [
+      "resolved",
+      "identified",
+      "deduced",
+      "unresolved"
+    ]
+  },
+  "reasons": [
+    "act_named_elsewhere",
+    "generic_reference",
+    "ambiguous_abbreviation",
+    "unknown_act",
+    "incomplete",
+    "not_served",
+    "not_a_source",
+    "not_identified_by_visualex"
+  ],
+  "deduced_rules": [
+    "definition",
+    "same_article",
+    "same_act",
+    "single_act",
+    "ivi",
+    "context_act"
+  ],
+  "schemas": {
+    "request": {
+      "type": "object",
+      "required": [
+        "contract",
+        "items"
+      ],
+      "properties": {
+        "contract": {
+          "const": "citations/1"
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "required": [
+              "sha256",
+              "context"
+            ],
+            "properties": {
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "context": {
+                "type": "object",
+                "required": [
+                  "surface"
+                ],
+                "properties": {
+                  "surface": {
+                    "enum": [
+                      "note"
+                    ]
+                  },
+                  "tipo_atto": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "data": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "numero_atto": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "numero_articolo": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "allegato": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "response": {
+      "type": "object",
+      "required": [
+        "contract",
+        "items"
+      ],
+      "properties": {
+        "contract": {
+          "const": "citations/1"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "sha256",
+              "status"
+            ],
+            "properties": {
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "status": {
+                "enum": [
+                  "ready",
+                  "pending",
+                  "unknown",
+                  "too_long",
+                  "busy",
+                  "unavailable",
+                  "disabled"
+                ]
+              },
+              "retry_after_ms": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "engine": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "version",
+                  "tables",
+                  "id"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "type": "string"
+                  },
+                  "tables": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                }
+              },
+              "text_length_utf16": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "region": {
+                "type": "object",
+                "required": [
+                  "start",
+                  "end"
+                ],
+                "properties": {
+                  "start": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "spans": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "group",
+                    "start",
+                    "end",
+                    "projection_start",
+                    "projection_end",
+                    "text",
+                    "kind",
+                    "status",
+                    "reason",
+                    "source",
+                    "norm",
+                    "decision",
+                    "locators",
+                    "confidence",
+                    "deduced"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "group": {
+                      "type": "string"
+                    },
+                    "start": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "end": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "projection_start": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "projection_end": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "enum": [
+                        "norma",
+                        "giurisprudenza",
+                        "provvedimento",
+                        "rinvio",
+                        "generico",
+                        "non_fonte"
+                      ]
+                    },
+                    "status": {
+                      "enum": [
+                        "resolved",
+                        "identified",
+                        "deduced",
+                        "unresolved"
+                      ]
+                    },
+                    "reason": {
+                      "enum": [
+                        "act_named_elsewhere",
+                        "generic_reference",
+                        "ambiguous_abbreviation",
+                        "unknown_act",
+                        "incomplete",
+                        "not_served",
+                        "not_a_source",
+                        "not_identified_by_visualex",
+                        null
+                      ]
+                    },
+                    "source": {
+                      "enum": [
+                        "citex",
+                        "context"
+                      ]
+                    },
+                    "norm": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "required": [
+                        "tipo_atto",
+                        "data",
+                        "numero_atto",
+                        "numero_articolo",
+                        "allegato"
+                      ],
+                      "properties": {
+                        "tipo_atto": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "data": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "numero_atto": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "numero_articolo": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "allegato": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      }
+                    },
+                    "decision": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "required": [
+                        "court",
+                        "section",
+                        "number",
+                        "year",
+                        "date"
+                      ],
+                      "properties": {
+                        "court": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "section": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "number": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "year": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "date": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      }
+                    },
+                    "locators": {
+                      "type": "object"
+                    },
+                    "confidence": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "deduced": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "required": [
+                        "rule",
+                        "model_agrees"
+                      ],
+                      "properties": {
+                        "rule": {
+                          "enum": [
+                            "definition",
+                            "same_article",
+                            "same_act",
+                            "single_act",
+                            "ivi",
+                            "context_act"
+                          ]
+                        },
+                        "model_agrees": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "counts": {
+                "type": "object",
+                "required": [
+                  "resolved",
+                  "identified",
+                  "deduced",
+                  "unresolved",
+                  "generic"
+                ],
+                "properties": {
+                  "resolved": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "identified": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "deduced": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "unresolved": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "generic": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "note-cp-241-92",
+      "status": "proposed",
+      "origin": "hand-written",
+      "note": "Codice penale, art. 241, update note (92), from Normattiva: the amending act, its own article inside the formula, a list that names its code. The article of «ha disposto (con l'art. N)» is the amending act's, never the act being read's: citex attaches it or it stays unresolved.",
+      "context": {
+        "surface": "note",
+        "tipo_atto": "codice penale",
+        "numero_atto": null,
+        "data": null,
+        "numero_articolo": "241",
+        "allegato": null
+      },
+      "text": "AGGIORNAMENTO (92)\n\n La L. 29 maggio 1982, n. 304, ha disposto (con l'art. 5, comma 2) che \"Se il colpevole di uno dei delitti previsti dagli articoli 241, 276, 280, 283, 284, 285, 286, 289 e 295 del codice penale coopera efficacemente ad impedire l'evento cui gli atti da lui commessi sono diretti soggiace soltanto alla pena per gli atti compiuti, qualora questi costituiscano per sé un reato diverso\". \n\n Ha inoltre disposto (con l'art. 12, comma 1) che la presente modifica si applica solo ai reati che siano stati commessi o la cui permanenza sia iniziata entro il 31 gennaio 1982, purché i comportamenti cui è condizionata la loro applicazione vengano tenuti entro centoventi giorni dall'entrata in vigore della presente legge.",
+      "answer": {
+        "sha256": "8798fe1a721d92b7fb926db8c693f02e7d1a20919d45524395c6da6f2147b91e",
+        "status": "ready",
+        "text_length_utf16": 733,
+        "region": {
+          "start": 0,
+          "end": 733
+        },
+        "spans": [
+          {
+            "id": "s1",
+            "group": "g1",
+            "start": 24,
+            "end": 49,
+            "projection_start": 22,
+            "projection_end": 47,
+            "text": "L. 29 maggio 1982, n. 304",
+            "kind": "norma",
+            "status": "resolved",
+            "reason": null,
+            "source": "citex",
+            "norm": {
+              "tipo_atto": "legge",
+              "data": "1982-05-29",
+              "numero_atto": "304",
+              "numero_articolo": null,
+              "allegato": null
+            },
+            "decision": null,
+            "locators": {},
+            "confidence": null,
+            "deduced": null
+          },
+          {
+            "id": "s2",
+            "group": "g2",
+            "start": 70,
+            "end": 85,
+            "projection_start": 68,
+            "projection_end": 83,
+            "text": "art. 5, comma 2",
+            "kind": "rinvio",
+            "status": "unresolved",
+            "reason": "act_named_elsewhere",
+            "source": "citex",
+            "norm": null,
+            "decision": null,
+            "locators": {
+              "articles": [
+                "5"
+              ],
+              "comma": "2"
+            },
+            "confidence": null,
+            "deduced": null
+          },
+          {
+            "id": "s3",
+            "group": "g3",
+            "start": 151,
+            "end": 154,
+            "projection_start": 149,
+            "projection_end": 152,
+            "text": "241",
+            "kind": "norma",
+            "status": "resolved",
+            "reason": null,
+            "source": "citex",
+            "norm": {
+              "tipo_atto": "codice penale",
+              "data": null,
+              "numero_atto": null,
+              "numero_articolo": "241",
+              "allegato": null
+            },
+            "decision": null,
+            "locators": {},
+            "confidence": null,
+            "deduced": null
+          },
+          {
+            "id": "s4",
+            "group": "g3",
+            "start": 156,
+            "end": 159,
+            "projection_start": 154,
+            "projection_end": 157,
+            "text": "276",
+            "kind": "norma",
+            "status": "resolved",
+            "reason": null,
+            "source": "citex",
+            "norm": {
+              "tipo_atto": "codice penale",
+              "data": null,
+              "numero_atto": null,
+              "numero_articolo": "276",
+              "allegato": null
+            },
+            "decision": null,
+            "locators": {},
+            "confidence": null,
+            "deduced": null
+          },
+          {
+            "id": "s5",
+            "group": "g3",
+            "start": 161,
+            "end": 164,
+            "projection_start": 159,
+            "projection_end": 162,
+            "text": "280",
+            "kind": "norma",
+            "status": "resolved",
+            "reason": null,
+            "source": "citex",
+            "norm": {
+              "tipo_atto": "codice penale",
+              "data": null,
+              "numero_atto": null,
+              "numero_articolo": "280",
+              "allegato": null
+            },
+            "decision": null,
+            "locators": {},
+            "confidence": null,
+            "deduced": null
+          },
+          {
+            "id": "s6",
+            "group": "g3",
+            "start": 166,
+            "end": 169,
+            "projection_start": 164,
+            "projection_end": 167,
+            "text": "283",
+            "kind": "norma",
+            "status": "resolved",
+            "reason": null,
+            "source": "citex",
+            "norm": {
+              "tipo_atto": "codice penale",
+              "data": null,
+              "numero_atto": null,
+              "numero_articolo": "283",
+              "allegato": null
+            },
+            "decision": null,
+            "locators": {},
+            "confidence": null,
+            "deduced": null
+          },
+          {
+            "id": "s7",
+            "group": "g3",
+            "start": 171,
+            "end": 174,
+            "projection_start": 169,
+            "projection_end": 172,
+            "text": "284",
+            "kind": "norma",
+            "status": "resolved",
+            "reason": null,
+            "source": "citex",
+            "norm": {
+              "tipo_atto": "codice penale",
+              "data": null,
+              "numero_atto": null,
+              "numero_articolo": "284",
+              "allegato": null
+            },
+            "decision": null,
+            "locators": {},
+            "confidence": null,
+            "deduced": null
+          },
+          {
+            "id": "s8",
+            "group": "g3",
+            "start": 176,
+            "end": 179,
+            "projection_start": 174,
+            "projection_end": 177,
+            "text": "285",
+            "kind": "norma",
+            "status": "resolved",
+            "reason": null,
+            "source": "citex",
+            "norm": {
+              "tipo_atto": "codice penale",
+              "data": null,
+              "numero_atto": null,
+              "numero_articolo": "285",
+              "allegato": null
+            },
+            "decision": null,
+            "locators": {},
+            "confidence": null,
+            "deduced": null
+          },
+          {
+            "id": "s9",
+            "group": "g3",
+            "start": 181,
+            "end": 184,
+            "projection_start": 179,
+            "projection_end": 182,
+            "text": "286",
+            "kind": "norma",
+            "status": "resolved",
+            "reason": null,
+            "source": "citex",
+            "norm": {
+              "tipo_atto": "codice penale",
+              "data": null,
+              "numero_atto": null,
+              "numero_articolo": "286",
+              "allegato": null
+            },
+            "decision": null,
+            "locators": {},
+            "confidence": null,
+            "deduced": null
+          },
+          {
+            "id": "s10",
+            "group": "g3",
+            "start": 186,
+            "end": 189,
+            "projection_start": 184,
+            "projection_end": 187,
+            "text": "289",
+            "kind": "norma",
+            "status": "resolved",
+            "reason": null,
+            "source": "citex",
+            "norm": {
+              "tipo_atto": "codice penale",
+              "data": null,
+              "numero_atto": null,
+              "numero_articolo": "289",
+              "allegato": null
+            },
+            "decision": null,
+            "locators": {},
+            "confidence": null,
+            "deduced": null
+          },
+          {
+            "id": "s11",
+            "group": "g3",
+            "start": 192,
+            "end": 195,
+            "projection_start": 190,
+            "projection_end": 193,
+            "text": "295",
+            "kind": "norma",
+            "status": "resolved",
+            "reason": null,
+            "source": "citex",
+            "norm": {
+              "tipo_atto": "codice penale",
+              "data": null,
+              "numero_atto": null,
+              "numero_articolo": "295",
+              "allegato": null
+            },
+            "decision": null,
+            "locators": {},
+            "confidence": null,
+            "deduced": null
+          },
+          {
+            "id": "s12",
+            "group": "g4",
+            "start": 435,
+            "end": 451,
+            "projection_start": 431,
+            "projection_end": 447,
+            "text": "art. 12, comma 1",
+            "kind": "rinvio",
+            "status": "unresolved",
+            "reason": "act_named_elsewhere",
+            "source": "citex",
+            "norm": null,
+            "decision": null,
+            "locators": {
+              "articles": [
+                "12"
+              ],
+              "comma": "1"
+            },
+            "confidence": null,
+            "deduced": null
+          }
+        ],
+        "counts": {
+          "resolved": 10,
+          "identified": 0,
+          "deduced": 0,
+          "unresolved": 2,
+          "generic": 0
+        }
+      }
+    },
+    {
+      "id": "text-cp-640-notes",
+      "status": "proposed",
+      "origin": "hand-written",
+      "note": "Codice penale, art. 640, the whole `article_text` of contract/anchors.json: the notes close the text, so `region` starts at the first «AGGIORNAMENTO (N)» while the offsets stay the whole text's.",
+      "context": {
+        "surface": "note",
+        "tipo_atto": "codice penale",
+        "numero_atto": null,
+        "data": null,
+        "numero_articolo": "640",
+        "allegato": null
+      },
+      "text": "Art. 640. \n\n (Truffa) \n\n Chiunque, con artifizi o raggiri, inducendo taluno in errore, procura a sé o ad altri un ingiusto profitto con altrui danno, è punito con la reclusione da sei mesi a tre anni e con la multa da lire cinquecento a diecimila. \n\n La pena è della reclusione da uno a cinque anni e della multa da lire tremila a quindicimila: \n\n 1° se il fatto è commesso a danno dello Stato o di un altro ente pubblico o dell'Unione europea o col pretesto di far esonerare taluno dal servizio militare; \n\n 2° se il fatto è commesso ingenerando nella persona offesa il timore di un pericolo immaginario o l'erroneo convincimento di dovere eseguire un ordine dell'Autorità; (119) (154) \n\n 2-bis) ((NUMERO ABROGATO DAL D.L. 11 APRILE 2025, N. 48)). \n\n 2-ter) se il fatto è commesso a distanza attraverso strumenti informatici o telematici idonei a ostacolare la propria o altrui identificazione. \n\n((Quando ricorre la circostanza di cui all'articolo 61, numero 5), la pena è della reclusione da due a sei anni e della multa da euro 700 a euro 3.000.))\n\n Il delitto è punibile a querela della persona offesa, salvo che ricorra taluna delle circostanze previste dal secondo comma, a eccezione di quella di cui al numero 2-ter) ((, e dal terzo comma)).\n\n-------------\nAGGIORNAMENTO (119)\n\n Il D.P.R. 12 aprile 1990, n. 75 ha disposto (con l'art. 1, comma 1, lettera c)) che è concessa amnistia per il delitto previsto dal comma secondo del presente articolo, sempre che non ricorra la circostanza aggravante prevista dall'articolo 61, n. 7, del codice penale. \n\n Ha inoltre disposto (con l'articolo 6, comma 1) che l'amnistia ha efficacia per i reati commessi fino a tutto il giorno 24 ottobre 1989.\n\n--------------\nAGGIORNAMENTO (154)\n\n Successivamente la Corte Costituzionale, con sentenza 18-25 luglio 1997, n. 272 (in G.U. 1ª s.s. 30/7/1997, n. 31), ha dichiarato l'illegittimità costituzionale dell'art. 1, comma 1, lettera c), n. 4 del D.P.R. 12 aprile 1990, n. 75 (che ha modificato il secondo comma del presente articolo) \"nella parte in cui non prevede l'applicazione dell'amnistia per il delitto di truffa militare aggravata, previsto e punito dall'art. 234, secondo comma, del codice penale militare di pace, sempre che non ricorra la circostanza aggravante prevista dall'art. 61, n. 7, del codice penale\".",
+      "answer": {
+        "sha256": "0cc405b49eb1de2f6a5e25794ef170291c74c6522bb1759d68079d9ab48b9722",
+        "status": "ready",
+        "text_length_utf16": 2314,
+        "region": {
+          "start": 1265,
+          "end": 2314
+        },
+        "spans": [
+          {
+            "id": "s1",
+            "group": "g1",
+            "start": 1290,
+            "end": 1318,
+            "projection_start": 1267,
+            "projection_end": 1295,
+            "text": "D.P.R. 12 aprile 1990, n. 75",
+            "kind": "norma",
+            "status": "resolved",
+            "reason": null,
+            "source": "citex",
+            "norm": {
+              "tipo_atto": "decreto del presidente della repubblica",
+              "data": "1990-04-12",
+              "numero_atto": "75",
+              "numero_articolo": null,
+              "allegato": null
+            },
+            "decision": null,
+            "locators": {},
+            "confidence": null,
+            "deduced": null
+          },
+          {
+            "id": "s2",
+            "group": "g2",
+            "start": 1338,
+            "end": 1365,
+            "projection_start": 1315,
+            "projection_end": 1342,
+            "text": "art. 1, comma 1, lettera c)",
+            "kind": "rinvio",
+            "status": "unresolved",
+            "reason": "act_named_elsewhere",
+            "source": "citex",
+            "norm": null,
+            "decision": null,
+            "locators": {
+              "articles": [
+                "1"
+              ],
+              "comma": "1",
+              "letter": "c"
+            },
+            "confidence": null,
+            "deduced": null
+          },
+          {
+            "id": "s3",
+            "group": "g3",
+            "start": 1519,
+            "end": 1555,
+            "projection_start": 1496,
+            "projection_end": 1532,
+            "text": "articolo 61, n. 7, del codice penale",
+            "kind": "norma",
+            "status": "resolved",
+            "reason": null,
+            "source": "citex",
+            "norm": {
+              "tipo_atto": "codice penale",
+              "data": null,
+              "numero_atto": null,
+              "numero_articolo": "61",
+              "allegato": null
+            },
+            "decision": null,
+            "locators": {
+              "number": "7"
+            },
+            "confidence": null,
+            "deduced": null
+          },
+          {
+            "id": "s4",
+            "group": "g4",
+            "start": 1587,
+            "end": 1606,
+            "projection_start": 1562,
+            "projection_end": 1581,
+            "text": "articolo 6, comma 1",
+            "kind": "rinvio",
+            "status": "unresolved",
+            "reason": "act_named_elsewhere",
+            "source": "citex",
+            "norm": null,
+            "decision": null,
+            "locators": {
+              "articles": [
+                "6"
+              ],
+              "comma": "1"
+            },
+            "confidence": null,
+            "deduced": null
+          }
+        ],
+        "counts": {
+          "resolved": 2,
+          "identified": 0,
+          "deduced": 0,
+          "unresolved": 2,
+          "generic": 0
+        }
+      }
+    },
+    {
+      "id": "synthetic-context-act",
+      "status": "proposed",
+      "origin": "hand-written",
+      "note": "Synthetic. A character outside the BMP comes first (two UTF-16 units, one code point). The bare «art. 99» goes to the act being read (`context_act`); the article of the formula and the one inside quotation marks do not.",
+      "context": {
+        "surface": "note",
+        "tipo_atto": "codice penale",
+        "numero_atto": null,
+        "data": null,
+        "numero_articolo": "640",
+        "allegato": null
+      },
+      "text": "AGGIORNAMENTO (7)\n\n 𝑁ota sintetica. Il D.Lgs. 1 gennaio 2020, n. 1 ha disposto (con l'art. 2) che la pena dell'art. 99 è aumentata. Ha inoltre disposto che \"le disposizioni dell'articolo 4\" non si applicano. Tale norma resta ferma.",
+      "answer": {
+        "sha256": "21b971b689dceadc5c61e84a80863e5cb091315e2cfc35701130fd8e43b12f2e",
+        "status": "ready",
+        "text_length_utf16": 232,
+        "region": {
+          "start": 0,
+          "end": 232
+        },
+        "spans": [
+          {
+            "id": "s1",
+            "group": "g1",
+            "start": 40,
+            "end": 67,
+            "projection_start": 38,
+            "projection_end": 65,
+            "text": "D.Lgs. 1 gennaio 2020, n. 1",
+            "kind": "norma",
+            "status": "resolved",
+            "reason": null,
+            "source": "citex",
+            "norm": {
+              "tipo_atto": "decreto legislativo",
+              "data": "2020-01-01",
+              "numero_atto": "1",
+              "numero_articolo": null,
+              "allegato": null
+            },
+            "decision": null,
+            "locators": {},
+            "confidence": null,
+            "deduced": null
+          },
+          {
+            "id": "s2",
+            "group": "g2",
+            "start": 87,
+            "end": 93,
+            "projection_start": 85,
+            "projection_end": 91,
+            "text": "art. 2",
+            "kind": "rinvio",
+            "status": "unresolved",
+            "reason": "act_named_elsewhere",
+            "source": "citex",
+            "norm": null,
+            "decision": null,
+            "locators": {
+              "articles": [
+                "2"
+              ]
+            },
+            "confidence": null,
+            "deduced": null
+          },
+          {
+            "id": "s3",
+            "group": "g3",
+            "start": 112,
+            "end": 119,
+            "projection_start": 110,
+            "projection_end": 117,
+            "text": "art. 99",
+            "kind": "rinvio",
+            "status": "deduced",
+            "reason": null,
+            "source": "context",
+            "norm": {
+              "tipo_atto": "codice penale",
+              "data": null,
+              "numero_atto": null,
+              "numero_articolo": "99",
+              "allegato": null
+            },
+            "decision": null,
+            "locators": {
+              "articles": [
+                "99"
+              ]
+            },
+            "confidence": null,
+            "deduced": {
+              "rule": "context_act",
+              "model_agrees": null
+            }
+          },
+          {
+            "id": "s4",
+            "group": "g4",
+            "start": 179,
+            "end": 189,
+            "projection_start": 177,
+            "projection_end": 187,
+            "text": "articolo 4",
+            "kind": "rinvio",
+            "status": "unresolved",
+            "reason": "act_named_elsewhere",
+            "source": "citex",
+            "norm": null,
+            "decision": null,
+            "locators": {
+              "articles": [
+                "4"
+              ]
+            },
+            "confidence": null,
+            "deduced": null
+          },
+          {
+            "id": "s5",
+            "group": "g5",
+            "start": 209,
+            "end": 219,
+            "projection_start": 207,
+            "projection_end": 217,
+            "text": "Tale norma",
+            "kind": "generico",
+            "status": "unresolved",
+            "reason": "generic_reference",
+            "source": "citex",
+            "norm": null,
+            "decision": null,
+            "locators": {},
+            "confidence": null,
+            "deduced": null
+          }
+        ],
+        "counts": {
+          "resolved": 1,
+          "identified": 0,
+          "deduced": 1,
+          "unresolved": 2,
+          "generic": 1
+        }
+      }
+    }
+  ]
+}

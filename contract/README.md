@@ -10,6 +10,7 @@ core's source files.
 | `frozen_projections.json` | the SHA-256 and length of each decision reader's projection, byte for byte | `services/visualex/tests/fixtures/decisions/frozen_projections.json` |
 | `anchors.json` | rule 23 across repositories: real article texts and synthetic decision texts, each with its projection and the passages the server would store on it | the texts: frozen inputs; the rest: the server's `apps/server/tests/assistant/anchorsContract.ts` |
 | `legal-paths.json` | the paths the browser sends to the Python API: what the web's Vite config proxies in development and the ingress routes to the scrapers in production | written by hand, with the Python route; the web's `legalPaths.contract.test.ts` holds Vite to it, the core's `infra/ingress/paths.test.mjs` the Caddyfile |
+| `citations.json` | the citation spans the core gives for the public texts it served: the route, the shape of what it takes and answers, the enumerations, what an offset counts, examples | written by hand, with the Python route (`services/visualex`); `scripts/ci/citations.mjs` here checks the examples |
 
 How a change of these files is classified (patch, minor, major, or blocked for the two frozen
 files of rule 23) and what each class asks of the repositories: the root `README.md`, «Versions».
@@ -30,6 +31,25 @@ Who reads what:
 - the core's own tests keep reading their sources and the original golden; of this folder they read
   only `anchors.json` (the server's `ruleTwentyThree`, below) and `legal-paths.json` (the ingress's
   `paths.test.mjs`).
+
+## `citations.json`: the links citex finds
+
+citex reads the citations of a text in a service of its own, behind the core. The core asks it only
+about texts it served (G-623: the browser sends a text's SHA-256, never the text), keeps the answer,
+and gives the spans at `route`. The web draws its own parser's links at once and puts citex's in
+their place when they come (G-627). First surface: the «AGGIORNAMENTO» notes (G-626).
+
+- **Offsets** are UTF-16 units of the text as served, with the projection's beside them (rule 23).
+  Every span carries its `text`: a reader that finds another slice there drops the span and counts it.
+- **Any item status but `ready`** leaves the reader with its own parser, with no error shown.
+- **`resolved` and `deduced` are what a reader links**: an article, or a whole act where the reader can
+  open one. `identified`, `unresolved` and `generico` are never links.
+- **`context_act`** is the core's rule, not citex's: a bare article goes to the act being read, but
+  never the article of «ha disposto (con l'art. N)» nor one inside quotation marks, which belong to
+  the act that speaks there.
+- **The examples are hand-written** (`origin`), on public and synthetic texts, and `proposed`: they show the
+  shape, they are not citex's answers and say nothing of how well it reads. Nobody has measured citex
+  on Normattiva's notes. An example recorded from the service says so in `origin`, with `engine.id`.
 
 ## `anchors.json`: rule 23 across repositories
 
