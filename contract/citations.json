@@ -40,7 +40,7 @@
     "non_fonte"
   ],
   "span_statuses": {
-    "about": "resolved: the core read the reference again with the convention and can open it. identified: a complete identity whose text is not served, no link. deduced: a rule named in deduced.rule gave the act, a link. unresolved: found, not resolved, left to the reader with its reason, no link.",
+    "about": "resolved: the core read the reference again with the convention and can open it; with source context, the text names the act and the core joined it to the article. identified: a complete identity whose text is not served, no link. deduced: a rule named in deduced.rule gave the act, a link. unresolved: found, not resolved, left to the reader with its reason, no link.",
     "values": [
       "resolved",
       "identified",
@@ -479,7 +479,7 @@
       "id": "note-cp-241-92",
       "status": "proposed",
       "origin": "hand-written",
-      "note": "Codice penale, art. 241, update note (92), from Normattiva: the amending act, its own article inside the formula, a list that names its code. The article of «ha disposto (con l'art. N)» is the amending act's, never the act being read's: citex attaches it or it stays unresolved.",
+      "note": "Codice penale, art. 241, update note (92), from Normattiva: the amending act, its own article inside the formula, a list that names its code. The article of «ha disposto (con l'art. N)» is the amending act's, never the act being read's: the core joins the two when that act is the sentence's subject, and else it stays unresolved.",
       "context": {
         "surface": "note",
         "tipo_atto": "codice penale",
@@ -531,10 +531,16 @@
             "projection_end": 83,
             "text": "art. 5, comma 2",
             "kind": "rinvio",
-            "status": "unresolved",
-            "reason": "act_named_elsewhere",
-            "source": "citex",
-            "norm": null,
+            "status": "resolved",
+            "reason": null,
+            "source": "context",
+            "norm": {
+              "tipo_atto": "legge",
+              "data": "1982-05-29",
+              "numero_atto": "304",
+              "numero_articolo": "5",
+              "allegato": null
+            },
             "decision": null,
             "locators": {
               "articles": [
@@ -770,10 +776,16 @@
             "projection_end": 447,
             "text": "art. 12, comma 1",
             "kind": "rinvio",
-            "status": "unresolved",
-            "reason": "act_named_elsewhere",
-            "source": "citex",
-            "norm": null,
+            "status": "resolved",
+            "reason": null,
+            "source": "context",
+            "norm": {
+              "tipo_atto": "legge",
+              "data": "1982-05-29",
+              "numero_atto": "304",
+              "numero_articolo": "12",
+              "allegato": null
+            },
             "decision": null,
             "locators": {
               "articles": [
@@ -786,10 +798,10 @@
           }
         ],
         "counts": {
-          "resolved": 10,
+          "resolved": 12,
           "identified": 0,
           "deduced": 0,
-          "unresolved": 2,
+          "unresolved": 0,
           "generic": 0
         }
       }
@@ -850,10 +862,16 @@
             "projection_end": 1342,
             "text": "art. 1, comma 1, lettera c)",
             "kind": "rinvio",
-            "status": "unresolved",
-            "reason": "act_named_elsewhere",
-            "source": "citex",
-            "norm": null,
+            "status": "resolved",
+            "reason": null,
+            "source": "context",
+            "norm": {
+              "tipo_atto": "decreto del presidente della repubblica",
+              "data": "1990-04-12",
+              "numero_atto": "75",
+              "numero_articolo": "1",
+              "allegato": null
+            },
             "decision": null,
             "locators": {
               "articles": [
@@ -900,10 +918,16 @@
             "projection_end": 1581,
             "text": "articolo 6, comma 1",
             "kind": "rinvio",
-            "status": "unresolved",
-            "reason": "act_named_elsewhere",
-            "source": "citex",
-            "norm": null,
+            "status": "resolved",
+            "reason": null,
+            "source": "context",
+            "norm": {
+              "tipo_atto": "decreto del presidente della repubblica",
+              "data": "1990-04-12",
+              "numero_atto": "75",
+              "numero_articolo": "6",
+              "allegato": null
+            },
             "decision": null,
             "locators": {
               "articles": [
@@ -916,10 +940,10 @@
           }
         ],
         "counts": {
-          "resolved": 2,
+          "resolved": 4,
           "identified": 0,
           "deduced": 0,
-          "unresolved": 2,
+          "unresolved": 0,
           "generic": 0
         }
       }
@@ -928,7 +952,7 @@
       "id": "synthetic-context-act",
       "status": "proposed",
       "origin": "hand-written",
-      "note": "Synthetic. A character outside the BMP comes first (two UTF-16 units, one code point). The bare «art. 99» goes to the act being read (`context_act`); the article of the formula and the one inside quotation marks do not.",
+      "note": "Synthetic. A character outside the BMP comes first (two UTF-16 units, one code point). The bare «art. 99» goes to the act being read (`context_act`), the article of the formula to the amending act, the one inside quotation marks to nobody.",
       "context": {
         "surface": "note",
         "tipo_atto": "codice penale",
@@ -980,10 +1004,16 @@
             "projection_end": 91,
             "text": "art. 2",
             "kind": "rinvio",
-            "status": "unresolved",
-            "reason": "act_named_elsewhere",
-            "source": "citex",
-            "norm": null,
+            "status": "resolved",
+            "reason": null,
+            "source": "context",
+            "norm": {
+              "tipo_atto": "decreto legislativo",
+              "data": "2020-01-01",
+              "numero_atto": "1",
+              "numero_articolo": "2",
+              "allegato": null
+            },
             "decision": null,
             "locators": {
               "articles": [
@@ -1066,10 +1096,10 @@
           }
         ],
         "counts": {
-          "resolved": 1,
+          "resolved": 2,
           "identified": 0,
           "deduced": 1,
-          "unresolved": 2,
+          "unresolved": 1,
           "generic": 1
         }
       }

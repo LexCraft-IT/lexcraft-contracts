@@ -44,9 +44,10 @@ their place when they come (G-627). First surface: the «AGGIORNAMENTO» notes (
 - **Any item status but `ready`** leaves the reader with its own parser, with no error shown.
 - **`resolved` and `deduced` are what a reader links**: an article, or a whole act where the reader can
   open one. `identified`, `unresolved` and `generico` are never links.
-- **`context_act`** is the core's rule, not citex's: a bare article goes to the act being read, but
-  never the article of «ha disposto (con l'art. N)» nor one inside quotation marks, which belong to
-  the act that speaks there.
+- **`source: context`** is the core's own reading, not citex's. `resolved`: «La L. … ha disposto (con l'art.
+  N)» names the act and the article apart, and the core joins them when the act is the sentence's subject.
+  `deduced`, rule `context_act`: a bare article goes to the act being read, but never one inside quotation
+  marks, which belongs to the act that speaks there.
 - **The examples are hand-written** (`origin`), on public and synthetic texts, and `proposed`: they show the
   shape, they are not citex's answers and say nothing of how well it reads. Nobody has measured citex
   on Normattiva's notes. An example recorded from the service says so in `origin`, with `engine.id`.
