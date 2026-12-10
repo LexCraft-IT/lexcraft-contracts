@@ -27,7 +27,9 @@ test('an offset counted in code points is caught by the character outside the BM
 test('the mistakes a reader would pay for are each named', () => {
   assert.match(broken((c, a) => { a.spans[0].text = 'altro'; }), /text is not the slice/);
   assert.match(broken((c, a) => { a.spans[0].projection_start += 1; }), /projection's offsets/);
-  assert.match(broken((c, a) => { a.spans[1].reason = null; }), /without a reason/);
+  assert.match(broken((c) => {
+    c.examples.flatMap((e) => e.answer.spans).find((s) => s.status === 'unresolved').reason = null;
+  }), /without a reason/);
   assert.match(broken((c, a) => { a.spans[0].norm = null; }), /without an identity/);
   assert.match(broken((c, a) => { a.spans.push(a.spans[0]); }), /overlaps/);
   assert.match(broken((c, a) => { a.counts.resolved = 0; }), /counts\.resolved/);
