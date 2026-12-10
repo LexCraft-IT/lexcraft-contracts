@@ -42,7 +42,8 @@ their place when they come (G-627). First surface: the «AGGIORNAMENTO» notes (
 - **Offsets** are UTF-16 units of the text as served, with the projection's beside them (rule 23).
   Every span carries its `text`: a reader that finds another slice there drops the span and counts it.
 - **Any item status but `ready`** leaves the reader with its own parser, with no error shown.
-- **`resolved` and `deduced` are links**; `identified`, `unresolved` and `generico` never are.
+- **`resolved` and `deduced` are what a reader links**: an article, or a whole act where the reader can
+  open one. `identified`, `unresolved` and `generico` are never links.
 - **`context_act`** is the core's rule, not citex's: a bare article goes to the act being read, but
   never the article of «ha disposto (con l'art. N)» nor one inside quotation marks, which belong to
   the act that speaks there.
