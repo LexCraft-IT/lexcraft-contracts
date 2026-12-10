@@ -64,7 +64,6 @@
     "same_act",
     "single_act",
     "ivi",
-    "near",
     "context_act"
   ],
   "schemas": {
@@ -423,7 +422,6 @@
                             "same_act",
                             "single_act",
                             "ivi",
-                            "near",
                             "context_act"
                           ]
                         },
