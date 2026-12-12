@@ -559,7 +559,7 @@
     }
   ],
   "decision_citations": {
-    "note": "Words a lawyer writes, read into the reference /fetch_decision takes (null: not a decision VisuaLex can read). The web palette (decisionCitationParser.ts) and the Python API (/parse_decision) both assert every case whose status is decided, current or proposed; unsupported_court is the API's alone: the court it names when it recognises a court VisuaLex has no reader for (the palette answers null and leaves the words to the norm parser). today is the reader's clock. Design: docs/superpowers/specs/2026-10-12-decisions-mcp-and-eu-courts-design.md §2.1 and §3.4.",
+    "note": "Words a lawyer writes, read into the reference /fetch_decision takes (null: not a decision VisuaLex can read). The web palette (decisionCitationParser.ts) and the Python API (/parse_decision) both assert every case whose status is decided, current or proposed; unsupported_court is the API's alone: the court it names when it recognises a court VisuaLex has no reader for (the palette answers null and leaves the words to the norm parser). today is the reader's clock. Design: docs/superpowers/specs/2026-10-12-decisions-mcp-and-eu-courts-design.md §2.1 and §3.4. The court may also be written after the number («sent n. 42 2026 corte costituzionale», «10787/2024 Cass. civ.»), and with a court written a number and its year may stand a space apart («n. 42 2026»): the owners' walkthrough of 12 December 2026 («Dobbiamo assolutamente migliorare la logica di parsing delle sentenze»). A court alone, or a number with no court, stays null: the palette then asks for what is missing instead of reading a topic.",
     "today": "2026-10-05",
     "cases": [
       {"input": "Cass. 99999/2024", "reference": {"value": {"corte": "cassazione", "numero": 99999, "anno": 2024}, "status": "current"}},
@@ -648,7 +648,18 @@
       {"input": "CGCE, causa C-6/90", "reference": {"value": {"corte": "corte_giustizia_ue", "numero": 6, "anno": 1990}, "status": "decided"}},
       {"input": "C 634/21", "reference": {"value": {"corte": "corte_giustizia_ue", "numero": 634, "anno": 2021}, "status": "decided"}},
       {"input": "Trib. I grado, T-1/89", "reference": {"value": {"corte": "tribunale_ue", "numero": 1, "anno": 1989}, "status": "decided"}},
-      {"input": "Tribunale di primo grado, causa T-1/89", "reference": {"value": {"corte": "tribunale_ue", "numero": 1, "anno": 1989}, "status": "decided"}}
+      {"input": "Tribunale di primo grado, causa T-1/89", "reference": {"value": {"corte": "tribunale_ue", "numero": 1, "anno": 1989}, "status": "decided"}},
+      {"input": "sent n. 42 2026 corte costituzionale", "reference": {"value": {"corte": "corte_costituzionale", "numero": 42, "anno": 2026}, "status": "proposed"}},
+      {"input": "sentenza 42/2026 Corte costituzionale", "reference": {"value": {"corte": "corte_costituzionale", "numero": 42, "anno": 2026}, "status": "proposed"}},
+      {"input": "n. 71 del 2020 Corte cost.", "reference": {"value": {"corte": "corte_costituzionale", "numero": 71, "anno": 2020}, "status": "proposed"}},
+      {"input": "Corte costituzionale n. 42 2026", "reference": {"value": {"corte": "corte_costituzionale", "numero": 42, "anno": 2026}, "status": "proposed"}},
+      {"input": "Corte costituzionale 42 2026", "reference": {"value": {"corte": "corte_costituzionale", "numero": 42, "anno": 2026}, "status": "proposed"}},
+      {"input": "10787/2024 Cass. civ.", "reference": {"value": {"corte": "cassazione", "numero": 10787, "anno": 2024, "archivio": "civile"}, "status": "proposed"}},
+      {"input": "Cass. civ. 10787 2024", "reference": {"value": {"corte": "cassazione", "numero": 10787, "anno": 2024, "archivio": "civile"}, "status": "proposed"}},
+      {"input": "corte costituzionale", "reference": {"value": null, "status": "proposed"}},
+      {"input": "consiglio di stato", "reference": {"value": null, "status": "proposed"}},
+      {"input": "sent n. 42 2026", "reference": {"value": null, "status": "proposed"}},
+      {"input": "Corte costituzionale 42 2030", "reference": {"value": null, "status": "proposed"}}
     ]
   },
   "decision_citations_in_text": {
