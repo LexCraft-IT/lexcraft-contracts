@@ -556,6 +556,34 @@
       "input": {"reference": {"corte": "cgars", "numero": 99999, "anno": 2020, "provvedimento": "sent"}, "attributes": {"tipo": "sentenza", "data_deposito": "2020-07-08"}},
       "identity": {"key": {"value": "cgars:sent:99999:2020", "status": "decided"}, "path": {"value": "/sentenze/cgars/99999/2020", "status": "proposed"}},
       "labels": {"citation": {"value": "C.G.A.R.S., sent. 8 luglio 2020, n. 99999", "status": "decided"}, "short": {"value": "C.G.A.R.S., n. 99999/2020", "status": "decided"}}
+    },
+    {
+      "id": "edu-torreggiani-43517-09",
+      "note": "Read live on 12 December 2026 from HUDOC: judgment of the Second Section, 8 January 2013, on seven joined applications, delivered in French, ECLI:CE:ECHR:2013:0108JUD004351709 (an attribute, never the key). The court enters by the owner's words of 12 December 2026 («aggiungiamo […] la corte edu»); it is a sentenza with a court of its own (2026-10-12-garante-and-ecthr-proposal.md §4). One application can have several judgments, so the identity is the first application's number and year with the day of the judgment, which is what the ECLI encodes; the joined applications are an attribute, and the citation says «e altri» instead of listing them. The citation is written from closed values only, as every stored decision's: the case's name (`parti`) is an attribute the decision's page shows and no label carries, as for the courts of the Union. Identity, path and labels are the proposals of docs/superpowers/specs/2026-12-12-ecthr-reader-design.md §3.1 and §3.2 (questions 1 and 2 of its §5): the owner's to decide.",
+      "input": {"reference": {"corte": "corte_edu", "numero": 43517, "anno": 2009, "data": "2013-01-08"}, "attributes": {"tipo": "sentenza", "sezione": "II", "data_decisione": "2013-01-08", "ecli": "ECLI:CE:ECHR:2013:0108JUD004351709", "parti": "Torreggiani e altri c. Italia", "cause_riunite": ["43517/09", "35315/10", "37818/10", "46882/09", "55400/09", "57875/09", "61535/09"], "lingua_testo": "fr"}},
+      "identity": {"fields": {"value": {"corte": "corte_edu", "numero": 43517, "anno": 2009, "data": "2013-01-08"}, "status": "proposed"}, "key": {"value": "corte_edu:43517:2009:2013-01-08", "status": "proposed"}, "path": {"value": "/sentenze/corte-edu/43517/2009?data=2013-01-08", "status": "proposed"}},
+      "labels": {"citation": {"value": "Corte EDU, sez. II, sent. 8 gennaio 2013, ric. n. 43517/09 e altri", "status": "proposed"}, "short": {"value": "Corte EDU, ric. n. 43517/09", "status": "proposed"}}
+    },
+    {
+      "id": "edu-de-tommaso-43395-09",
+      "note": "Read live on 12 December 2026 from HUDOC: judgment of the Grand Chamber, 23 February 2017, delivered in English and in French, ECLI:CE:ECHR:2017:0223JUD004339509. The name (an attribute) is the Court's, with its own capitals («In the case of de Tommaso v. Italy»), in the form Italian lawyers cite it: «c.» and the State's Italian name. Proposed (docs/superpowers/specs/2026-12-12-ecthr-reader-design.md §3.2).",
+      "input": {"reference": {"corte": "corte_edu", "numero": 43395, "anno": 2009, "data": "2017-02-23"}, "attributes": {"tipo": "sentenza", "sezione": "grande", "data_decisione": "2017-02-23", "ecli": "ECLI:CE:ECHR:2017:0223JUD004339509", "parti": "de Tommaso c. Italia", "lingua_testo": "en"}},
+      "identity": {"fields": {"value": {"corte": "corte_edu", "numero": 43395, "anno": 2009, "data": "2017-02-23"}, "status": "proposed"}, "key": {"value": "corte_edu:43395:2009:2017-02-23", "status": "proposed"}, "path": {"value": "/sentenze/corte-edu/43395/2009?data=2017-02-23", "status": "proposed"}},
+      "labels": {"citation": {"value": "Corte EDU, Grande Camera, sent. 23 febbraio 2017, ric. n. 43395/09", "status": "proposed"}, "short": {"value": "Corte EDU, ric. n. 43395/09", "status": "proposed"}}
+    },
+    {
+      "id": "edu-lautsi-30814-06-grand-chamber",
+      "note": "Read live on 12 December 2026 from HUDOC: application 30814/06 has two judgments, the Second Section's of 3 November 2009 (Lautsi c. Italia) and the Grand Chamber's of 18 March 2011 (Lautsi e altri c. Italia, ECLI:CE:ECHR:2011:0318JUD003081406). The day tells them apart: this is the second. Proposed (docs/superpowers/specs/2026-12-12-ecthr-reader-design.md §3.1).",
+      "input": {"reference": {"corte": "corte_edu", "numero": 30814, "anno": 2006, "data": "2011-03-18"}, "attributes": {"tipo": "sentenza", "sezione": "grande", "data_decisione": "2011-03-18", "ecli": "ECLI:CE:ECHR:2011:0318JUD003081406", "parti": "Lautsi e altri c. Italia", "lingua_testo": "en"}},
+      "identity": {"key": {"value": "corte_edu:30814:2006:2011-03-18", "status": "proposed"}, "path": {"value": "/sentenze/corte-edu/30814/2006?data=2011-03-18", "status": "proposed"}},
+      "labels": {"citation": {"value": "Corte EDU, Grande Camera, sent. 18 marzo 2011, ric. n. 30814/06", "status": "proposed"}, "short": {"value": "Corte EDU, ric. n. 30814/06", "status": "proposed"}}
+    },
+    {
+      "id": "edu-reference-without-day",
+      "note": "A citation of the Court with the application and no date: a reference, not an identity, so it has no key. Its path is the application's: the route finds the application's judgments and opens the only one or offers the choice (30814/06 has two). Proposed (docs/superpowers/specs/2026-12-12-ecthr-reader-design.md §3.1, §3.4).",
+      "input": {"reference": {"corte": "corte_edu", "numero": 30814, "anno": 2006}, "attributes": {}},
+      "identity": {"key": {"value": null, "status": "proposed"}, "reference_path": {"value": "/sentenze/corte-edu/30814/2006", "status": "proposed"}},
+      "labels": {"short": {"value": "Corte EDU, ric. n. 30814/06", "status": "proposed"}}
     }
   ],
   "decision_citations": {
@@ -623,7 +651,7 @@
       {"input": "Cons. Stato, n. 2270/1989", "reference": {"value": null, "status": "proposed"}},
       {"input": "Cons. Stato, n. 100000/2019", "reference": {"value": null, "status": "proposed"}},
       {"input": "Garante privacy, provv. 10 giugno 2021, n. 234", "reference": {"value": null, "status": "current"}, "unsupported_court": {"value": "Garante per la protezione dei dati personali", "status": "proposed"}},
-      {"input": "Corte EDU, 4 dicembre 2008, S. e Marper c. Regno Unito", "reference": {"value": null, "status": "current"}, "unsupported_court": {"value": "Corte europea dei diritti dell'uomo", "status": "proposed"}},
+      {"input": "Corte EDU, 4 dicembre 2008, S. e Marper c. Regno Unito", "reference": {"value": null, "status": "current"}},
       {"input": "CGUE, C-634/21", "reference": {"value": {"corte": "corte_giustizia_ue", "numero": 634, "anno": 2021}, "status": "decided"}},
       {"input": "C-634/21", "reference": {"value": {"corte": "corte_giustizia_ue", "numero": 634, "anno": 2021}, "status": "decided"}},
       {"input": "C‑634/21", "reference": {"value": {"corte": "corte_giustizia_ue", "numero": 634, "anno": 2021}, "status": "decided"}},
@@ -648,7 +676,31 @@
       {"input": "CGCE, causa C-6/90", "reference": {"value": {"corte": "corte_giustizia_ue", "numero": 6, "anno": 1990}, "status": "decided"}},
       {"input": "C 634/21", "reference": {"value": {"corte": "corte_giustizia_ue", "numero": 634, "anno": 2021}, "status": "decided"}},
       {"input": "Trib. I grado, T-1/89", "reference": {"value": {"corte": "tribunale_ue", "numero": 1, "anno": 1989}, "status": "decided"}},
-      {"input": "Tribunale di primo grado, causa T-1/89", "reference": {"value": {"corte": "tribunale_ue", "numero": 1, "anno": 1989}, "status": "decided"}}
+      {"input": "Tribunale di primo grado, causa T-1/89", "reference": {"value": {"corte": "tribunale_ue", "numero": 1, "anno": 1989}, "status": "decided"}},
+      {"input": "Corte EDU, 8 gennaio 2013, Torreggiani e altri c. Italia, ric. n. 43517/09", "reference": {"value": {"corte": "corte_edu", "numero": 43517, "anno": 2009, "data": "2013-01-08"}, "status": "proposed"}},
+      {"input": "Torreggiani e altri c. Italia, 8 gennaio 2013, ric. n. 43517/09", "reference": {"value": {"corte": "corte_edu", "numero": 43517, "anno": 2009, "data": "2013-01-08"}, "status": "proposed"}},
+      {"input": "Corte EDU, sez. II, sent. 8 gennaio 2013, Torreggiani e altri c. Italia, ric. n. 43517/09 e altri", "reference": {"value": {"corte": "corte_edu", "numero": 43517, "anno": 2009, "data": "2013-01-08"}, "status": "proposed"}},
+      {"input": "Corte EDU, 8 gennaio 2013, Torreggiani e altri c. Italia, ric. n.\u00a043517/09", "reference": {"value": {"corte": "corte_edu", "numero": 43517, "anno": 2009, "data": "2013-01-08"}, "status": "proposed"}},
+      {"input": "C. edu, sez. II, 8.1.2013, ricc. nn. 43517/09 e altri, Torreggiani c. Italia", "reference": {"value": {"corte": "corte_edu", "numero": 43517, "anno": 2009, "data": "2013-01-08"}, "status": "proposed"}},
+      {"input": "Corte EDU, Grande Camera, sent. 23 febbraio 2017, de Tommaso c. Italia, ric. n. 43395/09", "reference": {"value": {"corte": "corte_edu", "numero": 43395, "anno": 2009, "data": "2017-02-23"}, "status": "proposed"}},
+      {"input": "Corte europea dei diritti dell'uomo, De Tommaso c. Italia, ricorso n. 43395/09", "reference": {"value": {"corte": "corte_edu", "numero": 43395, "anno": 2009}, "status": "proposed"}},
+      {"input": "Corte eur. dir. uomo, 6 novembre 1980, Guzzardi c. Italia, ric. n. 7367/76", "reference": {"value": {"corte": "corte_edu", "numero": 7367, "anno": 1976, "data": "1980-11-06"}, "status": "proposed"}},
+      {"input": "CEDU, Lautsi c. Italia, ric. n° 30814/06", "reference": {"value": {"corte": "corte_edu", "numero": 30814, "anno": 2006}, "status": "proposed"}},
+      {"input": "Corte di Strasburgo, Lautsi e altri c. Italia, ric. n. 30814/2006, 18 marzo 2011", "reference": {"value": {"corte": "corte_edu", "numero": 30814, "anno": 2006, "data": "2011-03-18"}, "status": "proposed"}},
+      {"input": "Corte EDU, 4 dicembre 2008, X c. Italia, n. 30562/04", "reference": {"value": null, "status": "proposed"}},
+      {"input": "Corte EDU, 31 febbraio 2013, X c. Italia, ric. n. 43517/09", "reference": {"value": null, "status": "proposed"}},
+      {"input": "Corte EDU, 8 gennaio 2003, X c. Italia, ric. n. 43517/09", "reference": {"value": null, "status": "proposed"}},
+      {"input": "Corte EDU, 8 gennaio 2027, X c. Italia, ric. n. 43517/09", "reference": {"value": null, "status": "proposed"}},
+      {"input": "Corte EDU, X c. Italia, ric. n. 43517/54", "reference": {"value": null, "status": "proposed"}},
+      {"input": "Corte EDU, X c. Italia, ric. n. 0/09", "reference": {"value": null, "status": "proposed"}},
+      {"input": "ric. n. 43517/09", "reference": {"value": null, "status": "proposed"}},
+      {"input": "CEDU, art. 8", "reference": {"value": null, "status": "proposed"}},
+      {"input": "S. e Marper c. Regno Unito, ricorsi nn. 30562/04 e 30566/04", "reference": {"value": {"corte": "corte_edu", "numero": 30562, "anno": 2004}, "status": "proposed"}},
+      {"input": "M.S.S. c. Belgio e Grecia, 21 gennaio 2011, ric. n. 30696/09", "reference": {"value": {"corte": "corte_edu", "numero": 30696, "anno": 2009, "data": "2011-01-21"}, "status": "proposed"}},
+      {"input": "Rossi c. Bianchi, ric. n. 1234/19", "reference": {"value": null, "status": "proposed"}},
+      {"input": "Trib. Milano, Rossi c. Bianchi, ric. n. 1234/2019", "reference": {"value": null, "status": "proposed"}},
+      {"input": "App. Roma, Rossi c. Italia, ric. n. 1234/19", "reference": {"value": null, "status": "proposed"}},
+      {"input": "8 gennaio 2013, Torreggiani e altri c. Italia, ric. n. 43517/09", "reference": {"value": null, "status": "proposed"}}
     ]
   },
   "decision_citations_in_text": {
@@ -869,7 +921,14 @@
       {"text": "Come ritenuto dal C.d.S., sez. IV, n. 5/2018.", "within": "cassazione", "spans": [{"start": 18, "end": 44, "text": "C.d.S., sez. IV, n. 5/2018", "reference": {"corte": "consiglio_di_stato", "numero": 5, "anno": 2018, "sezione": "IV"}, "path": "/sentenze/consiglio-di-stato/5/2018"}], "status": "decided"},
       {"text": "Vale l'art. 21-nonies, C.d.S., sez. VI, n. 5/2018 per l'annullamento.", "within": "cassazione", "spans": [{"start": 23, "end": 49, "text": "C.d.S., sez. VI, n. 5/2018", "reference": {"corte": "consiglio_di_stato", "numero": 5, "anno": 2018, "sezione": "VI"}, "path": "/sentenze/consiglio-di-stato/5/2018"}], "status": "decided"},
       {"text": "Vale l'art. 21-nonies, C.d.S., Ad. plen., n. 5/2018 per l'annullamento.", "within": "cassazione", "spans": [{"start": 23, "end": 51, "text": "C.d.S., Ad. plen., n. 5/2018", "reference": {"corte": "consiglio_di_stato", "numero": 5, "anno": 2018, "sezione": "plenaria"}, "path": "/sentenze/consiglio-di-stato/5/2018"}], "status": "decided"},
-      {"text": "Come ritenuto dal C.d.S. n. 5/2018 in tema di appalti.", "within": "cassazione", "spans": [], "status": "decided"}
+      {"text": "Come ritenuto dal C.d.S. n. 5/2018 in tema di appalti.", "within": "cassazione", "spans": [], "status": "decided"},
+      {"text": "Come in Corte EDU, 8 gennaio 2013, Torreggiani e altri c. Italia, ric. n. 43517/09, § 65.", "spans": [{"start": 8, "end": 82, "text": "Corte EDU, 8 gennaio 2013, Torreggiani e altri c. Italia, ric. n. 43517/09", "reference": {"corte": "corte_edu", "numero": 43517, "anno": 2009, "data": "2013-01-08"}, "path": "/sentenze/corte-edu/43517/2009?data=2013-01-08"}], "status": "proposed"},
+      {"text": "Si veda Corte EDU, Grande Camera, de Tommaso c. Italia, ric. n. 43395/09.", "spans": [{"start": 8, "end": 72, "text": "Corte EDU, Grande Camera, de Tommaso c. Italia, ric. n. 43395/09", "reference": {"corte": "corte_edu", "numero": 43395, "anno": 2009}, "path": "/sentenze/corte-edu/43395/2009"}], "status": "proposed"},
+      {"text": "Cass. civ., sez. I, n. 1234/2020 e Corte europea dei diritti dell'uomo, 23 febbraio 2017, de Tommaso c. Italia, ricorso n. 43395/09, in motivazione.", "spans": [{"start": 0, "end": 32, "text": "Cass. civ., sez. I, n. 1234/2020", "reference": {"corte": "cassazione", "numero": 1234, "anno": 2020, "archivio": "civile", "sezione": "I"}, "path": "/sentenze/cassazione-civile/1234/2020?sezione=I"}, {"start": 35, "end": 131, "text": "Corte europea dei diritti dell'uomo, 23 febbraio 2017, de Tommaso c. Italia, ricorso n. 43395/09", "reference": {"corte": "corte_edu", "numero": 43395, "anno": 2009, "data": "2017-02-23"}, "path": "/sentenze/corte-edu/43395/2009?data=2017-02-23"}], "status": "proposed"},
+      {"text": "La sentenza Torreggiani e altri c. Italia, ric. n. 43517/09, è nota.", "spans": [], "status": "proposed"},
+      {"text": "La Corte EDU ha deciso da tempo. Il ric. n. 43517/09 riguardava altro.", "spans": [], "status": "proposed"},
+      {"text": "La Corte EDU ha più volte affermato il principio, anche nel ric. n. 43517/09.", "spans": [], "status": "proposed"},
+      {"text": "Corte EDU, sez. II, 8 gennaio 2013, Torreggiani e altri c. Italia, ric. n. 43517/09 e Sez. 1, n. 5 del 2021.", "within": "cassazione", "spans": [{"start": 0, "end": 83, "text": "Corte EDU, sez. II, 8 gennaio 2013, Torreggiani e altri c. Italia, ric. n. 43517/09", "reference": {"corte": "corte_edu", "numero": 43517, "anno": 2009, "data": "2013-01-08"}, "path": "/sentenze/corte-edu/43517/2009?data=2013-01-08"}, {"start": 86, "end": 107, "text": "Sez. 1, n. 5 del 2021", "reference": {"corte": "cassazione", "numero": 5, "anno": 2021, "sezione": "1"}, "path": "/sentenze/cassazione/5/2021?sezione=1"}], "status": "proposed"}
     ]
   }
 }
