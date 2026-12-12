@@ -17,6 +17,8 @@
     "/search_eu_case_law",
     "/fetch_rassegne",
     "/search_rassegne",
+    "/fetch_measure",
+    "/search_measures",
     "/parse_query",
     "/fetch_norm_links",
     "/extract_citations",
