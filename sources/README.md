@@ -164,7 +164,10 @@ sections of its own, as a recital has (spec
 A measure is its authority, its kind where the authority numbers each kind apart (`tipo`: CONSOB's
 `delibera`, `comunicazione`, `richiamo_attenzione`), its date and its number; `numero` is a string,
 as the source writes it in upper case (`13/25`, `0117520`). The key is those fields joined by «:»; in
-a page's address a number's «/» is written «_». `measure_citations` are the words a lawyer writes,
+a page's address a number's «/» is written «_». A document with no number is identified by what opens it and the day it bears (the owner, G-752 and
+G-753): a Garante document by its web document number (`{autorita, docweb, data}`, key
+`garante_privacy:docweb:1712680`), a CONSOB one by its page and what it is (`{autorita, pagina, genere,
+data}`, key `consob:pagina:<page>`, `genere` from a closed list). `measure_citations` are the words a lawyer writes,
 read into the reference `/fetch_measure` takes, or `null`; each case has an `id`, by which two
 versions of the file are compared. Asserted by the suites as each area adopts them (the Python API
 first: `services/visualex/tests/test_measure_model.py` for `measures`, `tests/test_measure_citation.py` for

@@ -464,6 +464,20 @@
       "input": {"reference": {"autorita": "consob", "tipo": "richiamo_attenzione", "numero": "14/25", "data": "2025-07-07"}, "attributes": {"data_pubblicazione": "2025-07-07"}},
       "identity": {"fields": {"value": {"autorita": "consob", "tipo": "richiamo_attenzione", "numero": "14/25", "data": "2025-07-07"}, "status": "proposed"}, "key": {"value": "consob:richiamo_attenzione:2025-07-07:14/25", "status": "proposed"}, "path": {"value": "/provvedimenti/consob/richiamo-attenzione/2025-07-07/14_25", "status": "proposed"}, "reference_path": {"value": "/provvedimenti/consob/richiamo-attenzione/14_25", "status": "proposed"}},
       "labels": {"citation": {"value": "Consob, richiamo di attenzione 7 luglio 2025, n. 14/25", "status": "proposed"}, "short": {"value": "Consob, richiamo di attenzione n. 14/25", "status": "proposed"}}
+    },
+    {
+      "id": "garante-docweb-1712680",
+      "note": "A Garante document with no register number, identified by its web document number and the day its title bears: the owner, G-752, 12 December 2026: «Sì, col numero del doc. web, citato «Garante privacy, provv. 8 aprile 2010 [doc. web n. 1712680]»». Read live on 12 December 2026 (the general measure on video surveillance). The key and the short label are proposed (docs/superpowers/specs/2026-12-12-authorities-soft-law-design.md §3).",
+      "input": {"reference": {"autorita": "garante_privacy", "docweb": 1712680, "data": "2010-04-08"}, "attributes": {}},
+      "identity": {"fields": {"value": {"autorita": "garante_privacy", "docweb": 1712680, "data": "2010-04-08"}, "status": "proposed"}, "key": {"value": "garante_privacy:docweb:1712680", "status": "proposed"}, "path": {"value": "/provvedimenti/garante-privacy/doc-web/1712680", "status": "proposed"}, "reference_path": {"value": "/provvedimenti/garante-privacy/doc-web/1712680", "status": "proposed"}},
+      "labels": {"citation": {"value": "Garante privacy, provv. 8 aprile 2010 [doc. web n. 1712680]", "status": "decided"}, "short": {"value": "Garante privacy, doc. web n. 1712680", "status": "proposed"}}
+    },
+    {
+      "id": "consob-avviso-9-maggio-2025",
+      "note": "A CONSOB document with no number, identified by its page of the Bollettino, with what it is (from the start of its title, a closed list) and the day it bears: the owner, G-753, 12 December 2026 («Sì»: such documents are stored). Seen on 12 December 2026 in the Bollettino's list: «Avviso Consob del 9 maggio 2025 (1)». Two of one day share a label and are told apart by the key. Key and labels proposed (docs/superpowers/specs/2026-12-12-authorities-soft-law-design.md §3).",
+      "input": {"reference": {"autorita": "consob", "pagina": "avviso-consob-del-9-maggio-2025-1", "genere": "avviso", "data": "2025-05-09"}, "attributes": {"data_pubblicazione": "2025-05-09"}},
+      "identity": {"fields": {"value": {"autorita": "consob", "pagina": "avviso-consob-del-9-maggio-2025-1", "genere": "avviso", "data": "2025-05-09"}, "status": "proposed"}, "key": {"value": "consob:pagina:avviso-consob-del-9-maggio-2025-1", "status": "proposed"}, "path": {"value": "/provvedimenti/consob/pagina/avviso-consob-del-9-maggio-2025-1", "status": "proposed"}, "reference_path": {"value": "/provvedimenti/consob/pagina/avviso-consob-del-9-maggio-2025-1", "status": "proposed"}},
+      "labels": {"citation": {"value": "Consob, avviso 9 maggio 2025", "status": "proposed"}, "short": {"value": "Consob, avviso 9 maggio 2025", "status": "proposed"}}
     }
   ],
   "measure_citations": {
