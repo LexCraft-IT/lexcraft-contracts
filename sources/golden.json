@@ -672,24 +672,52 @@
     },
     {
       "id": "edu-torreggiani-43517-09",
-      "note": "Read live on 12 December 2026 from HUDOC: judgment of the Second Section, 8 January 2013, on seven joined applications, delivered in French, ECLI:CE:ECHR:2013:0108JUD004351709 (an attribute, never the key). The court enters by the owner's words of 12 December 2026 («aggiungiamo […] la corte edu»); it is a sentenza with a court of its own (2026-10-12-garante-and-ecthr-proposal.md §4). One application can have several judgments, so the identity is the first application's number and year with the day of the judgment, which is what the ECLI encodes; the joined applications are an attribute, and the citation says «e altri» instead of listing them. The citation is written from closed values only, as every stored decision's: the case's name (`parti`) is an attribute the decision's page shows and no label carries, as for the courts of the Union. The identity and the path are decided (G-744, the owner, 12 December 2026: «Confermo entrambe»); the labels are the proposals of docs/superpowers/specs/2026-12-12-ecthr-reader-design.md §3.1 and §3.2 (questions 1 and 2 of its §5): the owner's to decide.",
+      "note": "Read live on 12 December 2026 from HUDOC: judgment of the Second Section, 8 January 2013, on seven joined applications, delivered in French, ECLI:CE:ECHR:2013:0108JUD004351709 (an attribute, never the key). The court enters by the owner's words of 12 December 2026 («aggiungiamo […] la corte edu»); it is a sentenza with a court of its own (2026-10-12-garante-and-ecthr-proposal.md §4). One application can have several judgments, so the identity is the first application's number and year with the day of the judgment, which is what the ECLI encodes; the joined applications are an attribute, and the citation says «e altri» instead of listing them. The citation carries the case's name (`parti`, G-745: the owner, 12 December 2026, «Sì, aggiungi il nome della causa»), verbatim and between the date and the application: the server takes the name from the source and never from a client, and the label function ignores a name that is not a plain one (letters, spaces, a few marks, at most 120 characters, a «c.» between two words), so the label is then the one with no name (the cases below); the short label never carries it, and the courts of the Union are cited with no parties. The identity and the path are decided (G-744, the owner, 12 December 2026: «Confermo entrambe»); the labels are the proposals of docs/superpowers/specs/2026-12-12-ecthr-reader-design.md §3.1 and §3.2: the owner decided that the name is in the citation, the place and the form of it are the proposal.",
       "input": {"reference": {"corte": "corte_edu", "numero": 43517, "anno": 2009, "data": "2013-01-08"}, "attributes": {"tipo": "sentenza", "sezione": "II", "data_decisione": "2013-01-08", "ecli": "ECLI:CE:ECHR:2013:0108JUD004351709", "parti": "Torreggiani e altri c. Italia", "cause_riunite": ["43517/09", "35315/10", "37818/10", "46882/09", "55400/09", "57875/09", "61535/09"], "lingua_testo": "fr"}},
       "identity": {"fields": {"value": {"corte": "corte_edu", "numero": 43517, "anno": 2009, "data": "2013-01-08"}, "status": "decided"}, "key": {"value": "corte_edu:43517:2009:2013-01-08", "status": "decided"}, "path": {"value": "/sentenze/corte-edu/43517/2009?data=2013-01-08", "status": "decided"}},
-      "labels": {"citation": {"value": "Corte EDU, sez. II, sent. 8 gennaio 2013, ric. n. 43517/09 e altri", "status": "proposed"}, "short": {"value": "Corte EDU, ric. n. 43517/09", "status": "proposed"}}
+      "labels": {"citation": {"value": "Corte EDU, sez. II, sent. 8 gennaio 2013, Torreggiani e altri c. Italia, ric. n. 43517/09 e altri", "status": "proposed"}, "short": {"value": "Corte EDU, ric. n. 43517/09", "status": "proposed"}}
     },
     {
       "id": "edu-de-tommaso-43395-09",
       "note": "Read live on 12 December 2026 from HUDOC: judgment of the Grand Chamber, 23 February 2017, delivered in English and in French, ECLI:CE:ECHR:2017:0223JUD004339509. The name (an attribute) is the Court's, with its own capitals («In the case of de Tommaso v. Italy»), in the form Italian lawyers cite it: «c.» and the State's Italian name. Proposed (docs/superpowers/specs/2026-12-12-ecthr-reader-design.md §3.2).",
       "input": {"reference": {"corte": "corte_edu", "numero": 43395, "anno": 2009, "data": "2017-02-23"}, "attributes": {"tipo": "sentenza", "sezione": "grande", "data_decisione": "2017-02-23", "ecli": "ECLI:CE:ECHR:2017:0223JUD004339509", "parti": "de Tommaso c. Italia", "lingua_testo": "en"}},
       "identity": {"fields": {"value": {"corte": "corte_edu", "numero": 43395, "anno": 2009, "data": "2017-02-23"}, "status": "decided"}, "key": {"value": "corte_edu:43395:2009:2017-02-23", "status": "decided"}, "path": {"value": "/sentenze/corte-edu/43395/2009?data=2017-02-23", "status": "decided"}},
-      "labels": {"citation": {"value": "Corte EDU, Grande Camera, sent. 23 febbraio 2017, ric. n. 43395/09", "status": "proposed"}, "short": {"value": "Corte EDU, ric. n. 43395/09", "status": "proposed"}}
+      "labels": {"citation": {"value": "Corte EDU, Grande Camera, sent. 23 febbraio 2017, de Tommaso c. Italia, ric. n. 43395/09", "status": "proposed"}, "short": {"value": "Corte EDU, ric. n. 43395/09", "status": "proposed"}}
     },
     {
       "id": "edu-lautsi-30814-06-grand-chamber",
       "note": "Read live on 12 December 2026 from HUDOC: application 30814/06 has two judgments, the Second Section's of 3 November 2009 (Lautsi c. Italia) and the Grand Chamber's of 18 March 2011 (Lautsi e altri c. Italia, ECLI:CE:ECHR:2011:0318JUD003081406). The day tells them apart: this is the second. Proposed (docs/superpowers/specs/2026-12-12-ecthr-reader-design.md §3.1).",
       "input": {"reference": {"corte": "corte_edu", "numero": 30814, "anno": 2006, "data": "2011-03-18"}, "attributes": {"tipo": "sentenza", "sezione": "grande", "data_decisione": "2011-03-18", "ecli": "ECLI:CE:ECHR:2011:0318JUD003081406", "parti": "Lautsi e altri c. Italia", "lingua_testo": "en"}},
       "identity": {"key": {"value": "corte_edu:30814:2006:2011-03-18", "status": "decided"}, "path": {"value": "/sentenze/corte-edu/30814/2006?data=2011-03-18", "status": "decided"}},
-      "labels": {"citation": {"value": "Corte EDU, Grande Camera, sent. 18 marzo 2011, ric. n. 30814/06", "status": "proposed"}, "short": {"value": "Corte EDU, ric. n. 30814/06", "status": "proposed"}}
+      "labels": {"citation": {"value": "Corte EDU, Grande Camera, sent. 18 marzo 2011, Lautsi e altri c. Italia, ric. n. 30814/06", "status": "proposed"}, "short": {"value": "Corte EDU, ric. n. 30814/06", "status": "proposed"}}
+    },
+    {
+      "id": "edu-barbulescu-61496-08-grand-chamber",
+      "note": "The name with an accented letter and a State of another name: «Bărbulescu c. Romania» is a plain name. Grand Chamber judgment of 5 September 2017 on application 61496/08 (a Chamber one of 12 January 2016 has the same application). Proposed (docs/superpowers/specs/2026-12-12-ecthr-reader-design.md §3.2).",
+      "input": {"reference": {"corte": "corte_edu", "numero": 61496, "anno": 2008, "data": "2017-09-05"}, "attributes": {"tipo": "sentenza", "sezione": "grande", "data_decisione": "2017-09-05", "parti": "Bărbulescu c. Romania", "lingua_testo": "en"}},
+      "identity": {"key": {"value": "corte_edu:61496:2008:2017-09-05", "status": "decided"}, "path": {"value": "/sentenze/corte-edu/61496/2008?data=2017-09-05", "status": "decided"}},
+      "labels": {"citation": {"value": "Corte EDU, Grande Camera, sent. 5 settembre 2017, Bărbulescu c. Romania, ric. n. 61496/08", "status": "proposed"}, "short": {"value": "Corte EDU, ric. n. 61496/08", "status": "proposed"}}
+    },
+    {
+      "id": "edu-name-with-an-article",
+      "note": "A name of the Court's with the dots and the parentheses of its form («Scoppola c. Italia (n. 2)», «G.I.E.M. S.r.l. e altri c. Italia» are plain names too): it enters the citation as the source gave it. Proposed (docs/superpowers/specs/2026-12-12-ecthr-reader-design.md §3.2).",
+      "input": {"reference": {"corte": "corte_edu", "numero": 10249, "anno": 2003, "data": "2009-09-17"}, "attributes": {"tipo": "sentenza", "sezione": "grande", "data_decisione": "2009-09-17", "parti": "Scoppola c. Italia (n. 2)", "lingua_testo": "en"}},
+      "identity": {"key": {"value": "corte_edu:10249:2003:2009-09-17", "status": "decided"}, "path": {"value": "/sentenze/corte-edu/10249/2003?data=2009-09-17", "status": "decided"}},
+      "labels": {"citation": {"value": "Corte EDU, Grande Camera, sent. 17 settembre 2009, Scoppola c. Italia (n. 2), ric. n. 10249/03", "status": "proposed"}, "short": {"value": "Corte EDU, ric. n. 10249/03", "status": "proposed"}}
+    },
+    {
+      "id": "edu-name-not-plain",
+      "note": "A name that is not a plain one is left out and the label is the one with no name: markup, a symbol, a line, anything that is not letters, digits, spaces and a few marks; half a name is never written. The server does not store such a name, and the label function ignores one that reached it all the same. Proposed (docs/superpowers/specs/2026-12-12-ecthr-reader-design.md §3.2, rule 2).",
+      "input": {"reference": {"corte": "corte_edu", "numero": 43395, "anno": 2009, "data": "2017-02-23"}, "attributes": {"tipo": "sentenza", "sezione": "grande", "data_decisione": "2017-02-23", "parti": "de Tommaso <b>c.</b> Italia", "lingua_testo": "en"}},
+      "identity": {"key": {"value": "corte_edu:43395:2009:2017-02-23", "status": "decided"}},
+      "labels": {"citation": {"value": "Corte EDU, Grande Camera, sent. 23 febbraio 2017, ric. n. 43395/09", "status": "proposed"}}
+    },
+    {
+      "id": "edu-name-without-versus",
+      "note": "A name with no «c.» between two words is no case's name: left out, as above. Proposed (docs/superpowers/specs/2026-12-12-ecthr-reader-design.md §3.2, rule 2).",
+      "input": {"reference": {"corte": "corte_edu", "numero": 43395, "anno": 2009, "data": "2017-02-23"}, "attributes": {"tipo": "sentenza", "sezione": "grande", "data_decisione": "2017-02-23", "parti": "de Tommaso", "lingua_testo": "en"}},
+      "identity": {"key": {"value": "corte_edu:43395:2009:2017-02-23", "status": "decided"}},
+      "labels": {"citation": {"value": "Corte EDU, Grande Camera, sent. 23 febbraio 2017, ric. n. 43395/09", "status": "proposed"}}
     },
     {
       "id": "edu-reference-without-day",
