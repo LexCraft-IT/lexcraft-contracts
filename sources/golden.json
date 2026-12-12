@@ -408,6 +408,100 @@
       "labels": {"citation": {"value": "considerando 2, dir. 2002/58/CE", "status": "proposed"}, "short": {"value": "considerando 2 dir. 2002/58/CE", "status": "proposed"}, "unit": {"value": "Considerando 2", "status": "proposed"}}
     }
   ],
+  "measures": [
+    {
+      "id": "garante-112-2023",
+      "note": "Read live on 12 December 2026: «Registro dei provvedimenti n. 112 del 30 marzo 2023», web document 9870832, the portal's kind «Prescrizioni del Garante». The identity is the date and the register number, the web document number an attribute (the owner's answer of 13 October 2026, Q5 of docs/superpowers/specs/2026-10-12-garante-and-ecthr-proposal.md §5); the fields' names, the key's and the labels' forms are proposed (docs/superpowers/specs/2026-12-12-authorities-soft-law-design.md §3). The word is «provv.», the register's, whatever the kind.",
+      "input": {"reference": {"autorita": "garante_privacy", "numero": "112", "data": "2023-03-30"}, "attributes": {"docweb": 9870832, "tipologia": "Prescrizioni del Garante"}},
+      "identity": {"fields": {"value": {"autorita": "garante_privacy", "numero": "112", "data": "2023-03-30"}, "status": "proposed"}, "key": {"value": "garante_privacy:2023-03-30:112", "status": "proposed"}, "path": {"value": "/provvedimenti/garante-privacy/2023-03-30/112", "status": "proposed"}, "reference_path": {"value": "/provvedimenti/garante-privacy/2023/112", "status": "proposed"}},
+      "labels": {"citation": {"value": "Garante privacy, provv. 30 marzo 2023, n. 112 [doc. web n. 9870832]", "status": "proposed"}, "short": {"value": "Garante privacy, provv. n. 112/2023", "status": "proposed"}}
+    },
+    {
+      "id": "garante-112-2022",
+      "note": "Read live on 12 December 2026: the register restarts each year, so n. 112 of 2022 is another measure than n. 112 of 2023 (web document 9759745, «Blocco del trattamento»). The first day of a month is written «1°», as in an act's citation.",
+      "input": {"reference": {"autorita": "garante_privacy", "numero": "112", "data": "2022-04-01"}, "attributes": {"docweb": 9759745, "tipologia": "Blocco del trattamento"}},
+      "identity": {"fields": {"value": {"autorita": "garante_privacy", "numero": "112", "data": "2022-04-01"}, "status": "proposed"}, "key": {"value": "garante_privacy:2022-04-01:112", "status": "proposed"}, "path": {"value": "/provvedimenti/garante-privacy/2022-04-01/112", "status": "proposed"}, "reference_path": {"value": "/provvedimenti/garante-privacy/2022/112", "status": "proposed"}},
+      "labels": {"citation": {"value": "Garante privacy, provv. 1° aprile 2022, n. 112 [doc. web n. 9759745]", "status": "proposed"}, "short": {"value": "Garante privacy, provv. n. 112/2022", "status": "proposed"}}
+    },
+    {
+      "id": "garante-231-2021",
+      "note": "Read live on 12 December 2026: the guidelines on cookies, entered in the same register as every measure («Registro dei provvedimenti n. 231 del 10 giugno 2021», web document 9677876, «Linee guida»).",
+      "input": {"reference": {"autorita": "garante_privacy", "numero": "231", "data": "2021-06-10"}, "attributes": {"docweb": 9677876, "tipologia": "Linee guida"}},
+      "identity": {"fields": {"value": {"autorita": "garante_privacy", "numero": "231", "data": "2021-06-10"}, "status": "proposed"}, "key": {"value": "garante_privacy:2021-06-10:231", "status": "proposed"}, "path": {"value": "/provvedimenti/garante-privacy/2021-06-10/231", "status": "proposed"}, "reference_path": {"value": "/provvedimenti/garante-privacy/2021/231", "status": "proposed"}},
+      "labels": {"citation": {"value": "Garante privacy, provv. 10 giugno 2021, n. 231 [doc. web n. 9677876]", "status": "proposed"}, "short": {"value": "Garante privacy, provv. n. 231/2021", "status": "proposed"}}
+    },
+    {
+      "id": "garante-812-2026-no-docweb",
+      "note": "An opinion, entered in the same register (seen on 12 December 2026 in the portal's list: «Registro dei provvedimenti n. 812 del 30 ottobre 2026»). Stored here without its web document number: the bracket is written only when the number is known.",
+      "input": {"reference": {"autorita": "garante_privacy", "numero": "812", "data": "2026-10-30"}, "attributes": {"tipologia": "Parere del Garante"}},
+      "identity": {"fields": {"value": {"autorita": "garante_privacy", "numero": "812", "data": "2026-10-30"}, "status": "proposed"}, "key": {"value": "garante_privacy:2026-10-30:812", "status": "proposed"}, "path": {"value": "/provvedimenti/garante-privacy/2026-10-30/812", "status": "proposed"}, "reference_path": {"value": "/provvedimenti/garante-privacy/2026/812", "status": "proposed"}},
+      "labels": {"citation": {"value": "Garante privacy, provv. 30 ottobre 2026, n. 812", "status": "proposed"}, "short": {"value": "Garante privacy, provv. n. 812/2026", "status": "proposed"}}
+    },
+    {
+      "id": "consob-delibera-23623",
+      "note": "Seen on 12 December 2026 in the Bollettino's list: «Delibera n. 23623», the act's date 2 July 2025, published 5 July 2025. A delibera's number never repeats; the key carries the date all the same, as every measure's does (docs/superpowers/specs/2026-12-12-authorities-soft-law-design.md §3).",
+      "input": {"reference": {"autorita": "consob", "tipo": "delibera", "numero": "23623", "data": "2025-07-02"}, "attributes": {"data_pubblicazione": "2025-07-05"}},
+      "identity": {"fields": {"value": {"autorita": "consob", "tipo": "delibera", "numero": "23623", "data": "2025-07-02"}, "status": "proposed"}, "key": {"value": "consob:delibera:2025-07-02:23623", "status": "proposed"}, "path": {"value": "/provvedimenti/consob/delibera/2025-07-02/23623", "status": "proposed"}, "reference_path": {"value": "/provvedimenti/consob/delibera/23623", "status": "proposed"}},
+      "labels": {"citation": {"value": "Consob, delibera 2 luglio 2025, n. 23623", "status": "proposed"}, "short": {"value": "Consob, delibera n. 23623/2025", "status": "proposed"}}
+    },
+    {
+      "id": "consob-comunicazione-13-25",
+      "note": "Read live on 12 December 2026: «Comunicazione n. 13/25 del 4 luglio 2025», published 7 July 2025. The number is kept as the source writes it; in the page's address its «/» is written «_», which no number holds. The short label adds no year: the number ends with it.",
+      "input": {"reference": {"autorita": "consob", "tipo": "comunicazione", "numero": "13/25", "data": "2025-07-04"}, "attributes": {"data_pubblicazione": "2025-07-07"}},
+      "identity": {"fields": {"value": {"autorita": "consob", "tipo": "comunicazione", "numero": "13/25", "data": "2025-07-04"}, "status": "proposed"}, "key": {"value": "consob:comunicazione:2025-07-04:13/25", "status": "proposed"}, "path": {"value": "/provvedimenti/consob/comunicazione/2025-07-04/13_25", "status": "proposed"}, "reference_path": {"value": "/provvedimenti/consob/comunicazione/13_25", "status": "proposed"}},
+      "labels": {"citation": {"value": "Consob, comunicazione 4 luglio 2025, n. 13/25", "status": "proposed"}, "short": {"value": "Consob, comunicazione n. 13/25", "status": "proposed"}}
+    },
+    {
+      "id": "consob-comunicazione-0117520",
+      "note": "Seen on 12 December 2026 in the Bollettino's list: «Comunicazione n. 0117520 dell'11 dicembre 2025», a communication numbered by its protocol, zeros included. The short label adds the year, which the number does not say.",
+      "input": {"reference": {"autorita": "consob", "tipo": "comunicazione", "numero": "0117520", "data": "2025-12-11"}, "attributes": {"data_pubblicazione": "2026-01-20"}},
+      "identity": {"fields": {"value": {"autorita": "consob", "tipo": "comunicazione", "numero": "0117520", "data": "2025-12-11"}, "status": "proposed"}, "key": {"value": "consob:comunicazione:2025-12-11:0117520", "status": "proposed"}, "path": {"value": "/provvedimenti/consob/comunicazione/2025-12-11/0117520", "status": "proposed"}, "reference_path": {"value": "/provvedimenti/consob/comunicazione/0117520", "status": "proposed"}},
+      "labels": {"citation": {"value": "Consob, comunicazione 11 dicembre 2025, n. 0117520", "status": "proposed"}, "short": {"value": "Consob, comunicazione n. 0117520/2025", "status": "proposed"}}
+    },
+    {
+      "id": "consob-richiamo-14-25",
+      "note": "Seen on 12 December 2026 in the Bollettino's list: «Richiamo di attenzione n. 14/25 del 7 luglio 2025».",
+      "input": {"reference": {"autorita": "consob", "tipo": "richiamo_attenzione", "numero": "14/25", "data": "2025-07-07"}, "attributes": {"data_pubblicazione": "2025-07-07"}},
+      "identity": {"fields": {"value": {"autorita": "consob", "tipo": "richiamo_attenzione", "numero": "14/25", "data": "2025-07-07"}, "status": "proposed"}, "key": {"value": "consob:richiamo_attenzione:2025-07-07:14/25", "status": "proposed"}, "path": {"value": "/provvedimenti/consob/richiamo-attenzione/2025-07-07/14_25", "status": "proposed"}, "reference_path": {"value": "/provvedimenti/consob/richiamo-attenzione/14_25", "status": "proposed"}},
+      "labels": {"citation": {"value": "Consob, richiamo di attenzione 7 luglio 2025, n. 14/25", "status": "proposed"}, "short": {"value": "Consob, richiamo di attenzione n. 14/25", "status": "proposed"}}
+    }
+  ],
+  "measure_citations": {
+    "note": "Words a lawyer writes for a measure of an authority, read into the reference /fetch_measure takes (null: not a measure VisuaLex can read). The authority must be written, by a name that is its alone («Garante privacy», «Garante per la protezione dei dati personali», «GPDP», «Consob»); a bare «Garante» is the privacy one only beside a «doc. web», which no other authority uses. A Garante measure needs its number with its date or its year (from 1997, when the authority began; a year of two digits is read as a decision's); a web document number alone names a document, and beside a number it is kept as the page to read first. A CONSOB measure needs its kind and its number: a delibera's «/1999» is its year, a communication's «13/25» is its number. The Python API reads them before the decisions' reader (/parse_decision answers {provvedimento}), which keeps naming the Garante as a court it does not read; the web palette reads the same words. today is the reader's clock. Design: docs/superpowers/specs/2026-12-12-authorities-soft-law-design.md §3.",
+    "today": "2026-12-12",
+    "cases": [
+      {"id": "mc-garante-date-number", "input": "Garante privacy, provv. 30 marzo 2023, n. 112", "reference": {"value": {"autorita": "garante_privacy", "numero": "112", "data": "2023-03-30"}, "status": "proposed"}},
+      {"id": "mc-garante-docweb-bracket", "input": "Garante privacy, provv. 10 giugno 2021, n. 231 [doc. web n. 9677876]", "reference": {"value": {"autorita": "garante_privacy", "numero": "231", "data": "2021-06-10", "docweb": 9677876}, "status": "proposed"}},
+      {"id": "mc-garante-two-digit-year", "input": "Garante privacy, provv. n. 112/23", "reference": {"value": {"autorita": "garante_privacy", "numero": "112", "anno": 2023}, "status": "proposed"}},
+      {"id": "mc-garante-before-the-authority", "input": "Garante privacy, provv. n. 112/1990", "reference": {"value": null, "status": "proposed"}},
+      {"id": "mc-garante-number-year", "input": "Garante privacy, provv. n. 112/2023", "reference": {"value": {"autorita": "garante_privacy", "numero": "112", "anno": 2023}, "status": "proposed"}},
+      {"id": "mc-garante-number-del-date", "input": "GPDP, provvedimento n. 112 del 30 marzo 2023", "reference": {"value": {"autorita": "garante_privacy", "numero": "112", "data": "2023-03-30"}, "status": "proposed"}},
+      {"id": "mc-garante-long-name", "input": "Garante per la protezione dei dati personali, provv. 1° aprile 2022, n. 112", "reference": {"value": {"autorita": "garante_privacy", "numero": "112", "data": "2022-04-01"}, "status": "proposed"}},
+      {"id": "mc-garante-kind-first", "input": "provv. del Garante privacy n. 231 del 10 giugno 2021", "reference": {"value": {"autorita": "garante_privacy", "numero": "231", "data": "2021-06-10"}, "status": "proposed"}},
+      {"id": "mc-garante-numeric-date", "input": "Garante privacy, provv. 30/03/2023, n. 112", "reference": {"value": {"autorita": "garante_privacy", "numero": "112", "data": "2023-03-30"}, "status": "proposed"}},
+      {"id": "mc-garante-other-kind-word", "input": "Garante privacy, ordinanza ingiunzione 11 gennaio 2024, n. 5", "reference": {"value": {"autorita": "garante_privacy", "numero": "5", "data": "2024-01-11"}, "status": "proposed"}},
+      {"id": "mc-garante-docweb-alone", "input": "doc. web n. 9870832", "reference": {"value": {"autorita": "garante_privacy", "docweb": 9870832}, "status": "proposed"}},
+      {"id": "mc-garante-docweb-named", "input": "Garante privacy, doc. web 1712680", "reference": {"value": {"autorita": "garante_privacy", "docweb": 1712680}, "status": "proposed"}},
+      {"id": "mc-garante-bare-with-docweb", "input": "provv. Garante 8 aprile 2010 [doc. web n. 1712680]", "reference": {"value": {"autorita": "garante_privacy", "docweb": 1712680}, "status": "proposed"}},
+      {"id": "mc-garante-bare-name", "input": "Garante, provv. n. 112/2023", "reference": {"value": null, "status": "proposed"}},
+      {"id": "mc-garante-no-year", "input": "Garante privacy, provv. n. 112", "reference": {"value": null, "status": "proposed"}},
+      {"id": "mc-garante-future-year", "input": "Garante privacy, provv. n. 112/2031", "reference": {"value": null, "status": "proposed"}},
+      {"id": "mc-garante-impossible-day", "input": "Garante privacy, provv. 31 giugno 2021, n. 231", "reference": {"value": null, "status": "proposed"}},
+      {"id": "mc-consob-delibera-number", "input": "delibera Consob n. 23623", "reference": {"value": {"autorita": "consob", "tipo": "delibera", "numero": "23623"}, "status": "proposed"}},
+      {"id": "mc-consob-delibera-date", "input": "Consob, delibera 2 luglio 2025, n. 23623", "reference": {"value": {"autorita": "consob", "tipo": "delibera", "numero": "23623", "data": "2025-07-02"}, "status": "proposed"}},
+      {"id": "mc-consob-delibera-year", "input": "Delibera Consob n. 11971/1999", "reference": {"value": {"autorita": "consob", "tipo": "delibera", "numero": "11971", "anno": 1999}, "status": "proposed"}},
+      {"id": "mc-consob-delibera-del-date", "input": "Consob, delib. n. 11971 del 14 maggio 1999", "reference": {"value": {"autorita": "consob", "tipo": "delibera", "numero": "11971", "data": "1999-05-14"}, "status": "proposed"}},
+      {"id": "mc-consob-comunicazione", "input": "Consob, comunicazione n. 13/25 del 4 luglio 2025", "reference": {"value": {"autorita": "consob", "tipo": "comunicazione", "numero": "13/25", "data": "2025-07-04"}, "status": "proposed"}},
+      {"id": "mc-consob-comunicazione-protocol", "input": "Comunicazione Consob n. DEM/6064293 del 28 luglio 2006", "reference": {"value": {"autorita": "consob", "tipo": "comunicazione", "numero": "DEM/6064293", "data": "2006-07-28"}, "status": "proposed"}},
+      {"id": "mc-consob-comunicazione-dashed-date", "input": "Comunicazione Consob n. DEM/6064293 del 28-7-2006", "reference": {"value": {"autorita": "consob", "tipo": "comunicazione", "numero": "DEM/6064293", "data": "2006-07-28"}, "status": "proposed"}},
+      {"id": "mc-consob-comunicazione-zeros", "input": "Consob, comunicazione 11 dicembre 2025, n. 0117520", "reference": {"value": {"autorita": "consob", "tipo": "comunicazione", "numero": "0117520", "data": "2025-12-11"}, "status": "proposed"}},
+      {"id": "mc-consob-richiamo", "input": "Consob, richiamo di attenzione n. 14/25", "reference": {"value": {"autorita": "consob", "tipo": "richiamo_attenzione", "numero": "14/25"}, "status": "proposed"}},
+      {"id": "mc-consob-no-kind", "input": "Consob, n. 23623", "reference": {"value": null, "status": "proposed"}},
+      {"id": "mc-consob-no-number", "input": "Consob, avviso del 9 maggio 2025", "reference": {"value": null, "status": "proposed"}},
+      {"id": "mc-not-an-authority", "input": "Cass. civ., sez. un., n. 31310/2024", "reference": {"value": null, "status": "proposed"}},
+      {"id": "mc-act-not-measure", "input": "art. 5, reg. (UE) 2016/679", "reference": {"value": null, "status": "proposed"}}
+    ]
+  },
   "decisions": [
     {
       "id": "cass-civ-su-31310-2024",
