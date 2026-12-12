@@ -52,6 +52,17 @@ A part of an article Normattiva splits into parts (art. 1 l. 296/2006, «1 (comm
 its identity is the article's (spec
 `docs/superpowers/specs/2026-10-29-normattiva-article-parts-design.md`, G-389).
 
+A judgment of the European Court of Human Rights (`corte` `corte_edu`) is named by its first
+application and by the day of the judgment: `input.reference` carries `numero` and `anno` (the
+application's: «43517/09» is 43517 and 2009) and `data` (`2013-01-08`), since one application can
+have several judgments. A reference without `data` is not an identity: it has no key, and its
+address is the application's (`reference_path`). The citation carries the case's name (`parti`,
+an attribute) between the date and the application, verbatim, when it is a plain one: letters,
+digits, spaces and `. ' ’ - , & ( )`, at most 120 characters, a «c.» between two words; any other
+name is left out, never trimmed, and the short label never carries it. The server takes the name from the source, never
+from a client (the design's §3.2). Design: the core's
+`docs/superpowers/specs/2026-12-12-ecthr-reader-design.md`; the identity and the address are `decided` (G-744), the labels `proposed`.
+
 Every expected value `E` is `{ "value": …, "status": … }`:
 
 | status | meaning | asserted |
