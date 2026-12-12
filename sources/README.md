@@ -173,6 +173,9 @@ versions of the file are compared. Asserted by the suites as each area adopts th
 first: `services/visualex/tests/test_measure_model.py` for `measures`, `tests/test_measure_citation.py` for
 `measure_citations`).
 
+The labels of the Garante's measures and of CONSOB's delibere and communications are `decided` (the owner, 12
+December 2026, G-754, «Sì, vanno bene»); a warning's and a numberless document's stay `proposed`.
+
 ## `tar-seats.json`
 
 The 29 seats of the Tribunali amministrativi regionali, as the portal of giustizia-amministrativa.it
