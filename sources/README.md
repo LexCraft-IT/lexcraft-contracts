@@ -167,7 +167,8 @@ as the source writes it in upper case (`13/25`, `0117520`). The key is those fie
 a page's address a number's «/» is written «_». `measure_citations` are the words a lawyer writes,
 read into the reference `/fetch_measure` takes, or `null`; each case has an `id`, by which two
 versions of the file are compared. Asserted by the suites as each area adopts them (the Python API
-first: `services/visualex/tests/test_measures_golden.py`, `tests/test_measure_citation.py`).
+first: `services/visualex/tests/test_measure_model.py` for `measures`, `tests/test_measure_citation.py` for
+`measure_citations`).
 
 ## `tar-seats.json`
 
