@@ -137,6 +137,39 @@ number give no span (`spans: []`). The words are read by the parser behind `deci
 the web app's alone, there is no Python twin. Asserted by
 `apps/web/src/utils/__tests__/decisionCitationMatcher.test.ts`.
 
+## `measures` and `measure_citations`
+
+A measure of an independent authority (the Garante privacy, CONSOB) is not a court decision: it has
+sections of its own, as a recital has (spec
+`docs/superpowers/specs/2026-12-12-authorities-soft-law-design.md` §3). The suites that read
+`decisions` enumerate the courts, and an authority is not one.
+
+```jsonc
+"measures": [{
+  "id": "garante-112-2023", "note": "…",
+  "input": { "reference": { "autorita": "garante_privacy", "numero": "112", "data": "2023-03-30" },   // as a dossier stores it
+             "attributes": { "docweb": 9870832, "tipologia": "Prescrizioni del Garante" } },
+  "identity": { "fields": E, "key": E, "path": E, "reference_path": E },   // reference_path: a reference without the day, which the page resolves
+  "labels": { "citation": E, "short": E }
+}],
+"measure_citations": {
+  "note": "…", "today": "2026-12-12",
+  "cases": [
+    { "id": "mc-garante-number-year", "input": "Garante privacy, provv. n. 112/2023",
+      "reference": { "value": { "autorita": "garante_privacy", "numero": "112", "anno": 2023 }, "status": "proposed" } }
+  ]
+}
+```
+
+A measure is its authority, its kind where the authority numbers each kind apart (`tipo`: CONSOB's
+`delibera`, `comunicazione`, `richiamo_attenzione`), its date and its number; `numero` is a string,
+as the source writes it in upper case (`13/25`, `0117520`). The key is those fields joined by «:»; in
+a page's address a number's «/» is written «_». `measure_citations` are the words a lawyer writes,
+read into the reference `/fetch_measure` takes, or `null`; each case has an `id`, by which two
+versions of the file are compared. Asserted by the suites as each area adopts them (the Python API
+first: `services/visualex/tests/test_measure_model.py` for `measures`, `tests/test_measure_citation.py` for
+`measure_citations`).
+
 ## `tar-seats.json`
 
 The 29 seats of the Tribunali amministrativi regionali, as the portal of giustizia-amministrativa.it
