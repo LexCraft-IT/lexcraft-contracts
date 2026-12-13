@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "Decision keys read back to their identity (null = refused). {currentYear} and {nextYear} are replaced by the year of the reader's clock. The courts of the Union are named by their case (design 2026-10-12 §3.1, Q10): a number of at most four digits, from 1953 (Court of Justice) and 1989 (General Court). The administrative courts carry the kind and, for a TAR, the seat (design 2026-10-12-administrative-courts §2, D1): a number of at most five digits, from 1990, a seat among the 29 of tar-seats.json.",
+ "note": "Decision keys read back to their identity (null = refused). {currentYear} and {nextYear} are replaced by the year of the reader's clock. The courts of the Union are named by their case (design 2026-10-12 §3.1, Q10): a number of at most four digits, from 1953 (Court of Justice) and 1989 (General Court). The administrative courts carry the kind and, for a TAR, the seat (design 2026-10-12-administrative-courts §2, D1): a number of at most five digits, from 1990, a seat among the 29 of tar-seats.json. The European Court of Human Rights carries the first application's number and year and the day of the judgment (design 2026-12-12-ecthr-reader §3.1): a number of at most six digits, an application year from 1955, a real day that is not before the application's year nor after today.",
  "cases": [
   {
    "key": "cassazione:civile:99999:2024",
@@ -347,6 +347,82 @@
   },
   {
    "key": "tar:roma:sent:1234:2020:x",
+   "identity": null
+  },
+  {
+   "key": "corte_edu:43517:2009:2013-01-08",
+   "identity": {
+    "corte": "corte_edu",
+    "numero": 43517,
+    "anno": 2009,
+    "data": "2013-01-08"
+   }
+  },
+  {
+   "key": "corte_edu:7367:1976:1980-11-06",
+   "identity": {
+    "corte": "corte_edu",
+    "numero": 7367,
+    "anno": 1976,
+    "data": "1980-11-06"
+   }
+  },
+  {
+   "key": "corte_edu:1:1955:1960-11-14",
+   "identity": {
+    "corte": "corte_edu",
+    "numero": 1,
+    "anno": 1955,
+    "data": "1960-11-14"
+   }
+  },
+  {
+   "key": "corte_edu:999999:2009:2013-01-08",
+   "identity": {
+    "corte": "corte_edu",
+    "numero": 999999,
+    "anno": 2009,
+    "data": "2013-01-08"
+   }
+  },
+  {
+   "key": "corte_edu:43517:2009",
+   "identity": null
+  },
+  {
+   "key": "corte_edu:43517:2009:2013-02-31",
+   "identity": null
+  },
+  {
+   "key": "corte_edu:43517:2009:2013-1-8",
+   "identity": null
+  },
+  {
+   "key": "corte_edu:43517:2009:2008-12-31",
+   "identity": null
+  },
+  {
+   "key": "corte_edu:43517:1954:1960-11-14",
+   "identity": null
+  },
+  {
+   "key": "corte_edu:0:2009:2013-01-08",
+   "identity": null
+  },
+  {
+   "key": "corte_edu:043517:2009:2013-01-08",
+   "identity": null
+  },
+  {
+   "key": "corte_edu:1000000:2009:2013-01-08",
+   "identity": null
+  },
+  {
+   "key": "corte_edu:1:{currentYear}:{nextYear}-01-01",
+   "identity": null
+  },
+  {
+   "key": "corte_edu:43517:2009:2013-01-08:x",
    "identity": null
   }
  ]
