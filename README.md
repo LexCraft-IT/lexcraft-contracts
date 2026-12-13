@@ -48,8 +48,11 @@ What that means in practice:
 - A change of an identity that stores carry (a norm's or a decision's key) is a major **and** a data
   migration of the core: decided by the owners, with its plan.
 - A blocked change is decided by both owners. Its pull request quotes their decision and lists the
-  file under `thawed` in `compat/rules.json`, which counts its change as a major; the release that
-  carries it takes the file back out.
+  file under `thawed` in `compat/rules.json`, which counts its change as a major. The file goes back
+  out of `thawed` in a pull request into `develop` right after the tag of the release that carries
+  the change, not in the release itself: until that tag the change is judged against the older one,
+  where it is still blocked. Meanwhile any other change of that file passes as part of the same
+  major, so no other pull request touches it until it is frozen again.
 
 ### How the class is computed
 
