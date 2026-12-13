@@ -116,11 +116,13 @@ test('a list with keys in rules.json is matched by them, so a case changes inste
 test('rule 23: a frozen file may only grow; a thawed one changes as a major', () => {
   const frozen = (sha) => ({ 'contract/frozen_projections.json': { a: { length: 1, sha256: sha } } });
   assert.equal(classOf(frozen('x'), { 'contract/frozen_projections.json': { a: { length: 1, sha256: 'x' }, b: { length: 2, sha256: 'y' } } }), 'minor');
-  assert.equal(classOf(frozen('x'), frozen('z')), 'blocked');
-  assert.equal(classOf(frozen('x'), {}), 'blocked');
+  // Judged with nothing thawed, so that the test holds while a release carries a thawed file.
+  const shut = { ...rules, thawed: [] };
+  assert.equal(classOf(frozen('x'), frozen('z'), shut), 'blocked');
+  assert.equal(classOf(frozen('x'), {}, shut), 'blocked');
   assert.equal(classOf(frozen('x'), frozen('z'), { ...rules, thawed: ['contract/frozen_projections.json'] }), 'major');
   const anchors = (start) => ({ 'contract/anchors.json': { version: 1, articles: [{ id: 'cc-1453', raw: 't', passages: [{ quote: 'q', start, text: 'q' }] }] } });
-  assert.equal(classOf(anchors(10), anchors(11)), 'blocked');
+  assert.equal(classOf(anchors(10), anchors(11), shut), 'blocked');
 });
 
 test('the output names the class first, then the findings, the most serious first', () => {
