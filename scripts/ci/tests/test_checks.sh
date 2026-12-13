@@ -38,6 +38,8 @@ expect 0 "after main is merged back, it passes" check
 # compat/ and the script itself: the class of the files' change sets the least version.
 mkdir -p "$ver/scripts/ci" "$ver/contract"
 cp -R "$here/../../compat" "$ver/compat"
+# Nothing thawed in the fixture, so that the test holds while a release carries a thawed file.
+sed 's/"thawed": \[[^]]*\]/"thawed": []/' "$here/../../compat/rules.json" >"$ver/compat/rules.json"
 cp "$here/check_version.sh" "$ver/scripts/ci/"
 v() { git -C "$ver" -c user.name=t -c user.email=t@example.invalid "$@"; }
 paths() { printf '{ "version": 1, "paths": [%s] }\n' "$1" >"$ver/contract/legal-paths.json"; }
