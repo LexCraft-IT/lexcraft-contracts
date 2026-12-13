@@ -34,5 +34,5 @@
   ],
   "ordered": [],
   "frozen": ["contract/frozen_projections.json", "contract/anchors.json"],
-  "thawed": []
+  "thawed": ["contract/frozen_projections.json"]
 }
