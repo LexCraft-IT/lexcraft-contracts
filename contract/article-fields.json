@@ -100,7 +100,7 @@
     ],
     "fields": {
       "last_article": "string: the last article of the part looked in (the dispositivo, the annex named or settled, or the dispositivo of the whole act), spelled as a request spells it (\"840-sexiesdecies\")",
-      "nearest_article": "string, only when an article of that part is a single slip away from the number asked (a key pressed twice first, then two keys swapped, then one dropped, added or changed, the closest in value); never an article merely close in value"
+      "nearest_article": "string, only when an article of that part is a single slip away from the number asked (a key pressed twice first, then two keys swapped, then one dropped, added or changed, the closest in value); past the part's last article only a key pressed twice or two swapped count (\"2043\" on a code ending at 840 gets none); never an article merely close in value"
     },
     "examples": [
       {
@@ -232,6 +232,37 @@
         "part": "",
         "fields": {
           "last_article": "2"
+        }
+      },
+      {
+        "id": "cpc-2043",
+        "about": "past the code's end a key missing is no slip: no art. 243",
+        "tree": [
+          {
+            "numero": "1",
+            "allegato": "1"
+          },
+          {
+            "numero": "2",
+            "allegato": "1"
+          },
+          {
+            "numero": "243",
+            "allegato": "1"
+          },
+          {
+            "numero": "839",
+            "allegato": "1"
+          },
+          {
+            "numero": "840",
+            "allegato": "1"
+          }
+        ],
+        "article": "2043",
+        "part": "1",
+        "fields": {
+          "last_article": "840"
         }
       }
     ]
