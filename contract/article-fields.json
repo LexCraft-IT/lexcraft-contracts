@@ -1,0 +1,242 @@
+{
+  "version": 1,
+  "contract": "article-fields/1",
+  "note": "What the core adds to a Normattiva article's answer and to the refusal of an article that is not in the act, for the reading surface's refinement (rifinitura 2, 14/12: R2, C1). Every field may be missing: a reader draws only what is there. A reader ignores a field it does not know. Written by hand with the Python route (services/visualex); the core's tests/test_article_fields_contract.py computes every example here and fails if one differs.",
+  "commi": {
+    "about": "R2 (G-809): where each comma of the article begins in article_text, so that the reader can draw its number in the margin. Only for the text in force read from the HTML page (text_source html), never for a dated or original version, an article's part (testo_parziale) or an EU act. Read from the act's Akoma Ntoso export, which keeps a comma apart from the items of a list where the served text does not. Absent when the act's export is not yet kept (the core fetches it apart, the next read carries it), when any comma could not be found at the start of a line, or when a line that prints a comma's number was not found: the reader then draws only the numbers the act prints. Never a guess.",
+    "routes": [
+      "/fetch_article_text",
+      "/stream_article_text",
+      "/fetch_all_data"
+    ],
+    "field": "commi",
+    "item": {
+      "numero": "string or null: the number the line prints (\"1-bis\"); when no comma of the article prints one, its position (\"1\", \"2\"…); null for an unprinted comma among printed ones",
+      "inizio": "integer: UTF-16 units of article_text before the comma's first character",
+      "inizio_proiezione": "integer: the same in the projection with every \\n removed (root rule 23)",
+      "testo": "string: article_text from inizio, up to 24 characters, never past its line; a reader that finds another slice there draws nothing"
+    },
+    "examples": [
+      {
+        "id": "cpc-163-list",
+        "about": "art. 163 c.p.c., shortened: four commi, the third holding a list of items, which are not commi",
+        "article_text": "Art. 163. \n\n (Contenuto della citazione). \n\n La domanda si propone mediante citazione a comparire a udienza fissa. \n\n Il presidente del tribunale stabilisce al principio dell'anno giudiziario i giorni. \n\n L'atto di citazione deve contenere: \n\n 1° l'indicazione del tribunale davanti al quale la domanda è proposta; \n\n 2° il nome, il cognome e la residenza dell'attore; ((178))\n\n 3-bis) l'indicazione dell'assolvimento degli oneri; (171) (173) \n\n 7) l'indicazione del giorno dell'udienza di comparizione. \n\n L'atto di citazione, sottoscritto a norma dell'art. 125, è consegnato all'ufficiale giudiziario.",
+        "akn_article": "### Art. 163\n\nArt. 163.\n(Contenuto della citazione).\n\nLa domanda si propone mediante citazione a comparire a udienza fissa.\n\nIl presidente del tribunale stabilisce al principio dell'anno giudiziario i giorni.\n\nL'atto di citazione deve contenere:\n1° l'indicazione del tribunale davanti al quale la domanda e' proposta;\n2° il nome, il cognome e la residenza dell'attore; 178\n3-bis) l'indicazione dell'assolvimento degli oneri; (171) (173)\n7) l'indicazione del giorno dell'udienza di comparizione.\n\nL'atto di citazione, sottoscritto a norma dell'art. 125, e' consegnato all'ufficiale giudiziario.\n\n--------------\nAGGIORNAMENTO (67)\nLa L. 26 novembre 1990, n. 353 ha disposto: che le disposizioni si applicano.",
+        "commi": [
+          {
+            "numero": "1",
+            "inizio": 45,
+            "inizio_proiezione": 41,
+            "testo": "La domanda si propone me"
+          },
+          {
+            "numero": "2",
+            "inizio": 118,
+            "inizio_proiezione": 112,
+            "testo": "Il presidente del tribun"
+          },
+          {
+            "numero": "3",
+            "inizio": 205,
+            "inizio_proiezione": 197,
+            "testo": "L'atto di citazione deve"
+          },
+          {
+            "numero": "4",
+            "inizio": 507,
+            "inizio_proiezione": 489,
+            "testo": "L'atto di citazione, sot"
+          }
+        ]
+      },
+      {
+        "id": "l241-1-printed",
+        "about": "art. 1 l. 241/1990, shortened: the numbers the act prints, the last comma inserted between (( ))",
+        "article_text": "Art. 1\n(Principi generali dell'attività amministrativa)\n\n1. L'attività amministrativa persegue i fini determinati dalla legge.\n\n1-bis. La pubblica amministrazione agisce secondo le norme di diritto privato.\n\n2. La pubblica amministrazione non può aggravare il procedimento.\n\n((2-bis. I rapporti tra il cittadino e la pubblica amministrazione sono improntati alla buona fede))",
+        "akn_article": "### Art. 1. (Principi generali dell'attivita' amministrativa)\n\n1. L'attivita' amministrativa persegue i fini determinati dalla legge.\n\n1-bis. La pubblica amministrazione agisce secondo le norme di diritto privato.\n\n2. La pubblica amministrazione non puo' aggravare il procedimento.\n\n2-bis. I rapporti tra il cittadino e la pubblica amministrazione sono improntati alla buona fede",
+        "commi": [
+          {
+            "numero": "1",
+            "inizio": 57,
+            "inizio_proiezione": 54,
+            "testo": "1. L'attività amministra"
+          },
+          {
+            "numero": "1-bis",
+            "inizio": 128,
+            "inizio_proiezione": 123,
+            "testo": "1-bis. La pubblica ammin"
+          },
+          {
+            "numero": "2",
+            "inizio": 208,
+            "inizio_proiezione": 201,
+            "testo": "2. La pubblica amministr"
+          },
+          {
+            "numero": "2-bis",
+            "inizio": 275,
+            "inizio_proiezione": 266,
+            "testo": "((2-bis. I rapporti tra "
+          }
+        ]
+      },
+      {
+        "id": "l241-1-missing",
+        "about": "the export without the inserted comma: a number would shift, so none is given",
+        "article_text": "Art. 1\n(Principi generali dell'attività amministrativa)\n\n1. L'attività amministrativa persegue i fini determinati dalla legge.\n\n1-bis. La pubblica amministrazione agisce secondo le norme di diritto privato.\n\n2. La pubblica amministrazione non può aggravare il procedimento.\n\n((2-bis. I rapporti tra il cittadino e la pubblica amministrazione sono improntati alla buona fede))",
+        "akn_article": "### Art. 1. (Principi generali dell'attivita' amministrativa)\n\n1. L'attivita' amministrativa persegue i fini determinati dalla legge.\n\n1-bis. La pubblica amministrazione agisce secondo le norme di diritto privato.\n\n2. La pubblica amministrazione non puo' aggravare il procedimento.",
+        "commi": null
+      }
+    ]
+  },
+  "article_not_in_act": {
+    "about": "C1: the 404 of an article that is not in the act, or not in the part named, answers {error, code: \"article_not_in_act\"} and, when the act's article tree could be read and one article was asked, the fields below beside them. Nothing else changes: the error's words stay what they were.",
+    "routes": [
+      "/fetch_norma_data",
+      "/fetch_article_text",
+      "/stream_article_text",
+      "/fetch_all_data"
+    ],
+    "fields": {
+      "last_article": "string: the last article of the part looked in (the dispositivo, the annex named or settled, or the dispositivo of the whole act), spelled as a request spells it (\"840-sexiesdecies\")",
+      "nearest_article": "string, only when an article of that part is a single slip away from the number asked (a key pressed twice first, then two keys swapped, then one dropped, added or changed, the closest in value); never an article merely close in value"
+    },
+    "examples": [
+      {
+        "id": "cc-20433",
+        "about": "a key pressed twice: 2043, not 2433 (a 0 dropped) nor 2033",
+        "tree": [
+          {
+            "numero": "1",
+            "allegato": null
+          },
+          {
+            "numero": "2",
+            "allegato": null
+          },
+          {
+            "numero": "300",
+            "allegato": "2"
+          },
+          {
+            "numero": "2000",
+            "allegato": "2"
+          },
+          {
+            "numero": "2033",
+            "allegato": "2"
+          },
+          {
+            "numero": "2043",
+            "allegato": "2"
+          },
+          {
+            "numero": "2433",
+            "allegato": "2"
+          },
+          {
+            "numero": "2969",
+            "allegato": "2"
+          }
+        ],
+        "article": "20433",
+        "part": "2",
+        "fields": {
+          "last_article": "2969",
+          "nearest_article": "2043"
+        }
+      },
+      {
+        "id": "cc-3000",
+        "about": "past the code's end: 300, a key pressed twice, before 2000",
+        "tree": [
+          {
+            "numero": "1",
+            "allegato": null
+          },
+          {
+            "numero": "2",
+            "allegato": null
+          },
+          {
+            "numero": "300",
+            "allegato": "2"
+          },
+          {
+            "numero": "2000",
+            "allegato": "2"
+          },
+          {
+            "numero": "2033",
+            "allegato": "2"
+          },
+          {
+            "numero": "2043",
+            "allegato": "2"
+          },
+          {
+            "numero": "2433",
+            "allegato": "2"
+          },
+          {
+            "numero": "2969",
+            "allegato": "2"
+          }
+        ],
+        "article": "3000",
+        "part": "2",
+        "fields": {
+          "last_article": "2969",
+          "nearest_article": "300"
+        }
+      },
+      {
+        "id": "dispositivo-40",
+        "about": "the dispositivo asked: its own last article, no slip",
+        "tree": [
+          {
+            "numero": "1",
+            "allegato": null
+          },
+          {
+            "numero": "2",
+            "allegato": null
+          },
+          {
+            "numero": "300",
+            "allegato": "2"
+          },
+          {
+            "numero": "2000",
+            "allegato": "2"
+          },
+          {
+            "numero": "2033",
+            "allegato": "2"
+          },
+          {
+            "numero": "2043",
+            "allegato": "2"
+          },
+          {
+            "numero": "2433",
+            "allegato": "2"
+          },
+          {
+            "numero": "2969",
+            "allegato": "2"
+          }
+        ],
+        "article": "40",
+        "part": "",
+        "fields": {
+          "last_article": "2"
+        }
+      }
+    ]
+  },
+  "unchanged": {
+    "about": "What the refinement reads and the core already gives, for the reader's reference: R3 reads the count and the first three decisions from /search_decisions with the article (totale, decisioni; page 1, kept a day); F2 reads illegittimita_costituzionale and F20 eu_dates of the article's answer; F1 (a reference to another act told from one to the act being read) is the web's citation matcher's, since lexcraft-web 1.82.0."
+  }
+}
