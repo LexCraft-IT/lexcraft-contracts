@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "note": "An article with a Latin ordinal, typed as a lawyer types it, and the article it is: a hyphen, a space, none, a spaced hyphen and any case all name one article, written with a hyphen and in lower case (\"615-ter\"). The owner, 17 December 2026: «ho visto che per le ricerche bis, ter etc... serve per forza il trattino. Non va bene». The suffixes are the shared table (pins.json, articleSuffixes). A number before or after a code, with no «art.», is the article: a code has no number or year of its own (the owners' walkthrough, 12 December 2026: «se io inverto cc e 2043 non lo piglia»). Read by the core's parser (/parse_query, read_norm_query) and by the web's search (readNormQuery).",
+  "cases": [
+    { "id": "spaced", "typed": "art. 615 ter c.p.", "act_type": { "value": "codice penale", "status": "decided" }, "article": { "value": "615-ter", "status": "decided" } },
+    { "id": "joined", "typed": "art. 615ter c.p.", "act_type": { "value": "codice penale", "status": "decided" }, "article": { "value": "615-ter", "status": "decided" } },
+    { "id": "hyphen", "typed": "art. 615-ter c.p.", "act_type": { "value": "codice penale", "status": "decided" }, "article": { "value": "615-ter", "status": "decided" } },
+    { "id": "spaced-hyphen", "typed": "art. 615 - ter c.p.", "act_type": { "value": "codice penale", "status": "decided" }, "article": { "value": "615-ter", "status": "decided" } },
+    { "id": "upper-case", "typed": "art. 615 TER c.p.", "act_type": { "value": "codice penale", "status": "decided" }, "article": { "value": "615-ter", "status": "decided" } },
+    { "id": "mixed-case-hyphen", "typed": "Art. 615-Ter c.p.", "act_type": { "value": "codice penale", "status": "decided" }, "article": { "value": "615-ter", "status": "decided" } },
+    { "id": "no-dots", "typed": "art 615 ter cp", "act_type": { "value": "codice penale", "status": "decided" }, "article": { "value": "615-ter", "status": "decided" } },
+    { "id": "no-space-after-art", "typed": "art.615ter c.p.", "act_type": { "value": "codice penale", "status": "decided" }, "article": { "value": "615-ter", "status": "decided" } },
+    { "id": "no-art-hyphen", "typed": "615-ter c.p.", "act_type": { "value": "codice penale", "status": "decided" }, "article": { "value": "615-ter", "status": "decided" } },
+    { "id": "no-art-spaced", "typed": "615 ter c.p.", "act_type": { "value": "codice penale", "status": "decided" }, "article": { "value": "615-ter", "status": "decided" } },
+    { "id": "no-art-joined", "typed": "615ter cp", "act_type": { "value": "codice penale", "status": "decided" }, "article": { "value": "615-ter", "status": "decided" } },
+    { "id": "code-first", "typed": "cp 615 ter", "act_type": { "value": "codice penale", "status": "decided" }, "article": { "value": "615-ter", "status": "decided" } },
+    { "id": "no-art-plain", "typed": "2043 c.c.", "act_type": { "value": "codice civile", "status": "decided" }, "article": { "value": "2043", "status": "decided" } },
+    { "id": "missing-article", "typed": "2059 bis c.c.", "act_type": { "value": "codice civile", "status": "decided" }, "article": { "value": "2059-bis", "status": "decided" } },
+    { "id": "numbered-act", "typed": "art. 21 octies l. 241/1990", "act_type": { "value": "legge", "status": "decided" }, "article": { "value": "21-octies", "status": "decided" } },
+    { "id": "other-spelling", "typed": "art. 21 nonies l. 241/1990", "act_type": { "value": "legge", "status": "decided" }, "article": { "value": "21-nonies", "status": "decided" } },
+    { "id": "past-decies", "typed": "art. 669 terdecies c.p.c.", "act_type": { "value": "codice di procedura civile", "status": "decided" }, "article": { "value": "669-terdecies", "status": "decided" } },
+    { "id": "past-decies-joined", "typed": "art. 669terdecies c.p.c.", "act_type": { "value": "codice di procedura civile", "status": "decided" }, "article": { "value": "669-terdecies", "status": "decided" } },
+    { "id": "two-words-ordinal", "typed": "art. 25 quinquiesdecies d.lgs. 231/2001", "act_type": { "value": "decreto legislativo", "status": "decided" }, "article": { "value": "25-quinquiesdecies", "status": "decided" } },
+    { "id": "comma-before-suffix", "note": "«art. 2, bis» is not art. 2-bis: the comma parts the two words, and the article is the 2 typed (a guess at a list would invent an article).", "typed": "art. 2, bis c.c.", "act_type": { "value": "codice civile", "status": "proposed" }, "article": { "value": "2", "status": "proposed" } }
+  ]
+}

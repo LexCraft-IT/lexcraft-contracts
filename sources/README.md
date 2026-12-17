@@ -240,3 +240,15 @@ when it has its number and its date (`docs/superpowers/specs/2026-10-29-document
 `services/visualex/visualex_api/tools/act_identity.py` (`tests/test_act_identity.py`), read by the
 citation linker and by `/parse_query` and `/parse_query_batch` (`identifies_act`); the web's copy
 replaces `ACT_TYPES_REQUIRING_DETAILS` when the web adopts it.
+
+## `article-spellings.json`
+
+An article with a Latin ordinal (the shared table of suffixes, `contract/pins.json`) as a lawyer
+types it in the search: «615 ter», «615ter», «615-ter», «615 - ter», «615 TER», with or without
+«art.», and the article it names, always «615-ter». A number before or after a code with no «art.»
+is the article («2043 c.c.»), since a code has no number or year of its own. «art. 2, bis» is art. 2:
+the comma parts the two words. An article that does not exist («2059 bis c.c.») is still read as
+typed: the refusal says it is missing, the reading does not correct it. The core's
+`services/visualex/tests/test_article_spellings.py` (`read_norm_query`, what `/parse_query` and
+`/parse_query_batch` read) and the web's `utils/__tests__/articleSpellings.test.ts`
+(`readNormQuery`, the search) both assert it.
