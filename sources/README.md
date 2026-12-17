@@ -1,6 +1,6 @@
 # The convention for legal sources
 
-`golden.json` says who a norm or a decision is (its identity) and how VisuaLex
+`golden.json` says who a norm or a decision is (its identity) and how LexCraft
 writes it for each use (its labels). It is the specification the owner reads and
 the fixture every suite asserts: the web app, the server, the MCP server, the
 Python API and MERL-T. Design: `docs/superpowers/specs/2026-10-04-source-convention-design.md`.
@@ -42,7 +42,7 @@ that read `norms` require `numero_articolo` and check every label with the
 article's functions, and a recital has none. Its identity is the act's CELEX with
 `~rct` and the number; the word «considerando» is always written out.
 
-`input` is the source as VisuaLex stores it: a norm is a `norma_data` (the
+`input` is the source as LexCraft stores it: a norm is a `norma_data` (the
 fields the reader and the dossier keep), a decision is a reference with the
 attributes the source gave.
 
@@ -116,7 +116,7 @@ Two parsers read the same words: the web palette's `decisionCitationParser.ts`, 
 keystroke in the browser, and the Python API's `/parse_decision`, which the server's
 `POST /dossiers/:id/decisions` calls (Part A of the 12 October design). Each asserts the cases whose status is `decided`, `current` or `proposed` and lists the
 open ones as skipped. `unsupported_court` (the court the API names when it recognises one
-VisuaLex has no reader for) is the API's alone. The section is kept as written (`III`, `U`), as the palette keeps it.
+LexCraft has no reader for) is the API's alone. The section is kept as written (`III`, `U`), as the palette keeps it.
 
 ## `decision_citations_in_text`
 
@@ -240,3 +240,15 @@ when it has its number and its date (`docs/superpowers/specs/2026-10-29-document
 `services/visualex/visualex_api/tools/act_identity.py` (`tests/test_act_identity.py`), read by the
 citation linker and by `/parse_query` and `/parse_query_batch` (`identifies_act`); the web's copy
 replaces `ACT_TYPES_REQUIRING_DETAILS` when the web adopts it.
+
+## `article-spellings.json`
+
+An article with a Latin ordinal (the shared table of suffixes, `contract/pins.json`) as a lawyer
+types it in the search: «615 ter», «615ter», «615-ter», «615 - ter», «615 TER», with or without
+«art.», and the article it names, always «615-ter». A number before or after a code with no «art.»
+is the article («2043 c.c.»), since a code has no number or year of its own. «art. 2, bis» is art. 2:
+the comma parts the two words. An article that does not exist («2059 bis c.c.») is still read as
+typed: the refusal says it is missing, the reading does not correct it. The core's
+`services/visualex/tests/test_article_spellings.py` (`read_norm_query`, what `/parse_query` and
+`/parse_query_batch` read) and the web's `utils/__tests__/articleSpellings.test.ts`
+(`readNormQuery`, the search) both assert it.

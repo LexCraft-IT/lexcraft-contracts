@@ -39,12 +39,19 @@ citex reads the citations of a text in a service of its own, behind the core. Th
 about texts it served (G-623: the browser sends a text's SHA-256, never the text), keeps the answer,
 and gives the spans at `route`. The web draws its own parser's links at once and puts citex's in
 their place when they come (G-627). First surface: the «AGGIORNAMENTO» notes (G-626).
+Then the whole article (`article`) and each block of a decision (`decision`), for the owner's «citex
+deve essere applicato ovunque possa servire un collegamento ipertestuale che non è fornito dalla fonte
+originaria» (17 December 2026, the core's spec `2026-12-17-citex-everywhere-design.md`).
 
 - **Offsets** are UTF-16 units of the text as served, with the projection's beside them (rule 23).
   Every span carries its `text`: a reader that finds another slice there drops the span and counts it.
 - **Any item status but `ready`** leaves the reader with its own parser, with no error shown.
 - **`resolved` and `deduced` are what a reader links**: an article, or a whole act where the reader can
   open one. `identified`, `unresolved` and `generico` are never links.
+- **A deduced reference of citex's** is a link only when the core holds it certain: citex's model agrees
+  with the rule, or the rule is one whose ground is in the text (`same_article`, `ivi`). Otherwise it is
+  `unresolved`, `not_certain`: found, no link. The core's `context_act` never takes a reference citex
+  deduced: it reads only the bare articles citex left `unresolved`, `act_named_elsewhere`.
 - **`source: context`** is the core's own reading, not citex's. `resolved`: «La L. … ha disposto (con l'art.
   N)» names the act and the article apart, and the core joins them when the act is the sentence's subject.
   `deduced`, rule `context_act`: a bare article goes to the act being read, but never one inside quotation
