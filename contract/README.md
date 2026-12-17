@@ -39,7 +39,7 @@ citex reads the citations of a text in a service of its own, behind the core. Th
 about texts it served (G-623: the browser sends a text's SHA-256, never the text), keeps the answer,
 and gives the spans at `route`. The web draws its own parser's links at once and puts citex's in
 their place when they come (G-627). First surface: the «AGGIORNAMENTO» notes (G-626).
-Then the whole article (`article`) and each block of a decision (`decision`), for the owner's «citex
+Then the whole article (`article`), each block of a decision (`decision`) and the glosses and discussion messages (`community`, registered by the server when written: G-623 changed by the owner's answer 3 (b), 17 December 2026), for the owner's «citex
 deve essere applicato ovunque possa servire un collegamento ipertestuale che non è fornito dalla fonte
 originaria» (17 December 2026, the core's spec `2026-12-17-citex-everywhere-design.md`).
 
