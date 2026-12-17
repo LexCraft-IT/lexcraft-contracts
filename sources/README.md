@@ -1,6 +1,6 @@
 # The convention for legal sources
 
-`golden.json` says who a norm or a decision is (its identity) and how VisuaLex
+`golden.json` says who a norm or a decision is (its identity) and how LexCraft
 writes it for each use (its labels). It is the specification the owner reads and
 the fixture every suite asserts: the web app, the server, the MCP server, the
 Python API and MERL-T. Design: `docs/superpowers/specs/2026-10-04-source-convention-design.md`.
@@ -42,7 +42,7 @@ that read `norms` require `numero_articolo` and check every label with the
 article's functions, and a recital has none. Its identity is the act's CELEX with
 `~rct` and the number; the word «considerando» is always written out.
 
-`input` is the source as VisuaLex stores it: a norm is a `norma_data` (the
+`input` is the source as LexCraft stores it: a norm is a `norma_data` (the
 fields the reader and the dossier keep), a decision is a reference with the
 attributes the source gave.
 
@@ -116,7 +116,7 @@ Two parsers read the same words: the web palette's `decisionCitationParser.ts`, 
 keystroke in the browser, and the Python API's `/parse_decision`, which the server's
 `POST /dossiers/:id/decisions` calls (Part A of the 12 October design). Each asserts the cases whose status is `decided`, `current` or `proposed` and lists the
 open ones as skipped. `unsupported_court` (the court the API names when it recognises one
-VisuaLex has no reader for) is the API's alone. The section is kept as written (`III`, `U`), as the palette keeps it.
+LexCraft has no reader for) is the API's alone. The section is kept as written (`III`, `U`), as the palette keeps it.
 
 ## `decision_citations_in_text`
 
