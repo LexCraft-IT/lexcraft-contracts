@@ -49,8 +49,9 @@ originaria» (17 December 2026, the core's spec `2026-12-17-citex-everywhere-des
 - **`resolved` and `deduced` are what a reader links**: an article, or a whole act where the reader can
   open one. `identified`, `unresolved` and `generico` are never links.
 - **A deduced reference of citex's** is a link only when the core holds it certain: citex's model agrees
-  with the rule, or the rule's ground is in the text. Otherwise it is `unresolved`, `not_certain`: found,
-  no link.
+  with the rule, or the rule is one whose ground is in the text (`same_article`, `ivi`). Otherwise it is
+  `unresolved`, `not_certain`: found, no link. The core's `context_act` never takes a reference citex
+  deduced: it reads only the bare articles citex left `unresolved`, `act_named_elsewhere`.
 - **`source: context`** is the core's own reading, not citex's. `resolved`: «La L. … ha disposto (con l'art.
   N)» names the act and the article apart, and the core joins them when the act is the sentence's subject.
   `deduced`, rule `context_act`: a bare article goes to the act being read, but never one inside quotation
