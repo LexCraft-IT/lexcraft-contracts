@@ -5,9 +5,11 @@
   "route": "/extract_citations_spans",
   "max_items": 50,
   "fields": {
-    "about": "What the answers that serve a text gain while the switch is on: the SHA-256 (lower-case hex) of the UTF-8 bytes of the string beside it. Present only while the switch is on and the text holds something of a surface that is on (its notes): absent, there is nothing to ask. In the codes the notes are in article_text (note_nel_testo), and only article_text_sha256 is given.",
+    "about": "What the answers that serve a text gain while the switch is on: the SHA-256 (lower-case hex) of the UTF-8 bytes of the string beside it. Present only while the switch is on and the text holds something of a surface that is on (its notes): absent, there is nothing to ask. In the codes the notes are in article_text (note_nel_testo), and only article_text_sha256 is given. article_text_surface names the surface the reader asks with for article_text_sha256 (article or note; absent means note). On a decision, testo_sha256 is an object: one fingerprint per block of testo, asked with the surface decision.",
     "article_text": "article_text_sha256",
-    "testo": "testo_sha256"
+    "testo": "testo_sha256",
+    "article_text_surface": "article_text_surface",
+    "decision_testo": "testo_sha256"
   },
   "offsets": {
     "about": "start and end count UTF-16 units (JavaScript's slice) of the text as served, end excluded: text.slice(start, end) is the span's text. projection_start and projection_end count the same units where only \\n is invisible, as the anchors of rule 23. A reader drops, and counts, a span whose text is not the slice.",
@@ -26,9 +28,11 @@
     ]
   },
   "surfaces": {
-    "about": "note: the «AGGIORNAMENTO (N)» notes, the tail of article_text in the codes, the testo of a note elsewhere.",
+    "about": "note: the «AGGIORNAMENTO (N)» notes, the tail of article_text in the codes, the testo of a note elsewhere. article: the whole article_text from its first character, the notes with it. decision: one block of a decision's testo (epigrafe, motivazione, dispositivo), each with its own fingerprint; its projection is the block's as the decisions' reader counts it (stripped at its edges, every \\n removed), which is the plain one when the block has no blank at its edges.",
     "values": [
-      "note"
+      "note",
+      "article",
+      "decision"
     ]
   },
   "kinds": [
@@ -40,7 +44,7 @@
     "non_fonte"
   ],
   "span_statuses": {
-    "about": "resolved: the core read the reference again with the convention and can open it; with source context, the text names the act and the core joined it to the article. identified: a complete identity whose text is not served, no link. deduced: a rule named in deduced.rule gave the act, a link. unresolved: found, not resolved, left to the reader with its reason, no link.",
+    "about": "resolved: the core read the reference again with the convention and can open it; with source context, the text names the act and the core joined it to the article. identified: a complete identity whose text is not served, no link. deduced: a rule named in deduced.rule gave the act, a link. unresolved: found, not resolved, left to the reader with its reason, no link. A reference citex deduced and the core does not hold certain (its model does not agree, and the rule is not one whose ground is in the text) is unresolved, not_certain: deduced always means a link.",
     "values": [
       "resolved",
       "identified",
@@ -56,7 +60,8 @@
     "incomplete",
     "not_served",
     "not_a_source",
-    "not_identified_by_visualex"
+    "not_identified_by_visualex",
+    "not_certain"
   ],
   "deduced_rules": [
     "definition",
@@ -99,7 +104,9 @@
                 "properties": {
                   "surface": {
                     "enum": [
-                      "note"
+                      "note",
+                      "article",
+                      "decision"
                     ]
                   },
                   "tipo_atto": {
@@ -297,6 +304,7 @@
                         "not_served",
                         "not_a_source",
                         "not_identified_by_visualex",
+                        "not_certain",
                         null
                       ]
                     },
@@ -1101,6 +1109,302 @@
           "deduced": 1,
           "unresolved": 1,
           "generic": 1
+        }
+      }
+    },
+    {
+      "id": "synthetic-article-surface",
+      "status": "proposed",
+      "origin": "hand-written",
+      "note": "Synthetic. The surface article: the whole text from its first character, the notes with it. A bare «art. 7» in the body goes to the act being read (context_act); «art. 4 ivi» is a deduced reference of citex's that passes the threshold (the model agrees); «citato art. 9» is one held back (not_certain): found, no link.",
+      "context": {
+        "surface": "article",
+        "tipo_atto": "codice civile",
+        "numero_atto": null,
+        "data": null,
+        "numero_articolo": "12",
+        "allegato": null
+      },
+      "text": "Art. 12.\n(Esempio sintetico).\n\nSi applicano le disposizioni dell'art. 7 e dell'articolo 3 della legge 2 marzo 2001, n. 50. Restano fermi i limiti dell'art. 4 ivi previsto e quelli del citato art. 9.\n\nAGGIORNAMENTO (1)\n\n La L. 2 marzo 2001, n. 50 ha disposto (con l'art. 2) che il presente articolo si applica dal 1 gennaio 2002.",
+      "answer": {
+        "sha256": "137f44e4af26445d87d58e9c29e849f7babbc4602baedbd951cc2570634b0519",
+        "status": "ready",
+        "text_length_utf16": 328,
+        "region": {
+          "start": 0,
+          "end": 328
+        },
+        "spans": [
+          {
+            "id": "s1",
+            "group": "g1",
+            "start": 65,
+            "end": 71,
+            "projection_start": 62,
+            "projection_end": 68,
+            "text": "art. 7",
+            "kind": "rinvio",
+            "status": "deduced",
+            "reason": null,
+            "source": "context",
+            "norm": {
+              "tipo_atto": "codice civile",
+              "data": null,
+              "numero_atto": null,
+              "numero_articolo": "7",
+              "allegato": null
+            },
+            "decision": null,
+            "locators": {
+              "articles": [
+                "7"
+              ]
+            },
+            "confidence": null,
+            "deduced": {
+              "rule": "context_act",
+              "model_agrees": null
+            }
+          },
+          {
+            "id": "s2",
+            "group": "g2",
+            "start": 79,
+            "end": 121,
+            "projection_start": 76,
+            "projection_end": 118,
+            "text": "articolo 3 della legge 2 marzo 2001, n. 50",
+            "kind": "norma",
+            "status": "resolved",
+            "reason": null,
+            "source": "citex",
+            "norm": {
+              "tipo_atto": "legge",
+              "data": "2001-03-02",
+              "numero_atto": "50",
+              "numero_articolo": "3",
+              "allegato": null
+            },
+            "decision": null,
+            "locators": {},
+            "confidence": null,
+            "deduced": null
+          },
+          {
+            "id": "s3",
+            "group": "g3",
+            "start": 151,
+            "end": 157,
+            "projection_start": 148,
+            "projection_end": 154,
+            "text": "art. 4",
+            "kind": "rinvio",
+            "status": "deduced",
+            "reason": null,
+            "source": "citex",
+            "norm": {
+              "tipo_atto": "legge",
+              "data": "2001-03-02",
+              "numero_atto": "50",
+              "numero_articolo": "4",
+              "allegato": null
+            },
+            "decision": null,
+            "locators": {
+              "articles": [
+                "4"
+              ]
+            },
+            "confidence": null,
+            "deduced": {
+              "rule": "ivi",
+              "model_agrees": true
+            }
+          },
+          {
+            "id": "s4",
+            "group": "g4",
+            "start": 191,
+            "end": 197,
+            "projection_start": 188,
+            "projection_end": 194,
+            "text": "art. 9",
+            "kind": "rinvio",
+            "status": "unresolved",
+            "reason": "not_certain",
+            "source": "citex",
+            "norm": null,
+            "decision": null,
+            "locators": {
+              "articles": [
+                "9"
+              ]
+            },
+            "confidence": null,
+            "deduced": null
+          },
+          {
+            "id": "s5",
+            "group": "g5",
+            "start": 223,
+            "end": 245,
+            "projection_start": 216,
+            "projection_end": 238,
+            "text": "L. 2 marzo 2001, n. 50",
+            "kind": "norma",
+            "status": "resolved",
+            "reason": null,
+            "source": "citex",
+            "norm": {
+              "tipo_atto": "legge",
+              "data": "2001-03-02",
+              "numero_atto": "50",
+              "numero_articolo": null,
+              "allegato": null
+            },
+            "decision": null,
+            "locators": {},
+            "confidence": null,
+            "deduced": null
+          },
+          {
+            "id": "s6",
+            "group": "g6",
+            "start": 265,
+            "end": 271,
+            "projection_start": 258,
+            "projection_end": 264,
+            "text": "art. 2",
+            "kind": "rinvio",
+            "status": "resolved",
+            "reason": null,
+            "source": "context",
+            "norm": {
+              "tipo_atto": "legge",
+              "data": "2001-03-02",
+              "numero_atto": "50",
+              "numero_articolo": "2",
+              "allegato": null
+            },
+            "decision": null,
+            "locators": {
+              "articles": [
+                "2"
+              ]
+            },
+            "confidence": null,
+            "deduced": null
+          }
+        ],
+        "counts": {
+          "resolved": 3,
+          "identified": 0,
+          "deduced": 2,
+          "unresolved": 1,
+          "generic": 0
+        }
+      }
+    },
+    {
+      "id": "synthetic-decision-block",
+      "status": "proposed",
+      "origin": "hand-written",
+      "note": "Synthetic. The surface decision: one block of a decision's testo (here the motivazione), with its own fingerprint. A decision names no act being read, so no bare article is given to one; the decision cited is identified and left to the web's own reader of decisions.",
+      "context": {
+        "surface": "decision",
+        "tipo_atto": null,
+        "numero_atto": null,
+        "data": null,
+        "numero_articolo": null,
+        "allegato": null
+      },
+      "text": "Il ricorso è infondato. Questa Corte (Cass. civ., Sez. III, n. 1234/2020) ha già chiarito che l'art. 2043 c.c. si applica anche al danno da cose; cfr. l'art. 2 cit.",
+      "answer": {
+        "sha256": "57527e1a5866e0186a66c5e00a980b525185f881c2b4446249dd88b0078e5e07",
+        "status": "ready",
+        "text_length_utf16": 164,
+        "region": {
+          "start": 0,
+          "end": 164
+        },
+        "spans": [
+          {
+            "id": "s1",
+            "group": "g1",
+            "start": 38,
+            "end": 72,
+            "projection_start": 38,
+            "projection_end": 72,
+            "text": "Cass. civ., Sez. III, n. 1234/2020",
+            "kind": "giurisprudenza",
+            "status": "identified",
+            "reason": null,
+            "source": "citex",
+            "norm": null,
+            "decision": {
+              "court": "Cassazione civile",
+              "section": "III",
+              "number": "1234",
+              "year": "2020",
+              "date": null
+            },
+            "locators": {},
+            "confidence": null,
+            "deduced": null
+          },
+          {
+            "id": "s2",
+            "group": "g2",
+            "start": 96,
+            "end": 110,
+            "projection_start": 96,
+            "projection_end": 110,
+            "text": "art. 2043 c.c.",
+            "kind": "norma",
+            "status": "resolved",
+            "reason": null,
+            "source": "citex",
+            "norm": {
+              "tipo_atto": "codice civile",
+              "data": null,
+              "numero_atto": null,
+              "numero_articolo": "2043",
+              "allegato": null
+            },
+            "decision": null,
+            "locators": {},
+            "confidence": null,
+            "deduced": null
+          },
+          {
+            "id": "s3",
+            "group": "g3",
+            "start": 153,
+            "end": 164,
+            "projection_start": 153,
+            "projection_end": 164,
+            "text": "art. 2 cit.",
+            "kind": "rinvio",
+            "status": "unresolved",
+            "reason": "act_named_elsewhere",
+            "source": "citex",
+            "norm": null,
+            "decision": null,
+            "locators": {
+              "articles": [
+                "2"
+              ]
+            },
+            "confidence": null,
+            "deduced": null
+          }
+        ],
+        "counts": {
+          "resolved": 1,
+          "identified": 1,
+          "deduced": 0,
+          "unresolved": 1,
+          "generic": 0
         }
       }
     }
