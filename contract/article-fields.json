@@ -91,7 +91,7 @@
     ]
   },
   "article_not_in_act": {
-    "about": "C1: the 404 of an article that is not in the act, or not in the part named, answers {error, code: \"article_not_in_act\"} and, when the act's article tree could be read and one article was asked, the fields below beside them. Nothing else changes: the error's words stay what they were.",
+    "about": "C1: the 404 of an article that is not in the act, or not in the part named, answers {error, code: \"article_not_in_act\"} and, when the act's article tree could be read and one article was asked, the fields below beside them. Nothing else changes: the error's words stay what they were. An article with a Latin ordinal that is not there (T203) is offered first its own number with no ordinal, then the same number with the closest ordinal (the lower first), and only then a slip of one key.",
     "routes": [
       "/fetch_norma_data",
       "/fetch_article_text",
@@ -263,6 +263,74 @@
         "part": "1",
         "fields": {
           "last_article": "840"
+        }
+      },
+      {
+        "id": "cc-2059-bis",
+        "about": "an article with a suffix that is not there (T203): the same number with no suffix, 2059, before the swapped 2509-bis",
+        "tree": [
+          {
+            "numero": "2058",
+            "allegato": "2"
+          },
+          {
+            "numero": "2059",
+            "allegato": "2"
+          },
+          {
+            "numero": "2060",
+            "allegato": "2"
+          },
+          {
+            "numero": "2509",
+            "allegato": "2"
+          },
+          {
+            "numero": "2509 bis",
+            "allegato": "2"
+          },
+          {
+            "numero": "2969",
+            "allegato": "2"
+          }
+        ],
+        "article": "2059-bis",
+        "part": "2",
+        "fields": {
+          "last_article": "2969",
+          "nearest_article": "2059"
+        }
+      },
+      {
+        "id": "cp-615-quater",
+        "about": "an article with a suffix that is not there, and no article 615 alone: the same number with the closest suffix, 615-ter and 615-quinquies one step away from quater, the lower first",
+        "tree": [
+          {
+            "numero": "614",
+            "allegato": null
+          },
+          {
+            "numero": "615 bis",
+            "allegato": null
+          },
+          {
+            "numero": "615 ter",
+            "allegato": null
+          },
+          {
+            "numero": "615 quinquies",
+            "allegato": null
+          },
+          {
+            "numero": "616",
+            "allegato": null
+          }
+        ],
+        "article": "615-quater",
+        "part": "",
+        "fields": {
+          "last_article": "616",
+          "nearest_article": "615-ter"
         }
       }
     ]
