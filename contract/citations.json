@@ -1407,6 +1407,109 @@
           "generic": 0
         }
       }
+    },
+    {
+      "id": "synthetic-decision-block-edges",
+      "status": "proposed",
+      "origin": "hand-written",
+      "note": "Synthetic. A decision block as a reader may serve it: blank lines and spaces at its edges, a character outside the BMP (two UTF-16 units) before the spans, and a citation that runs over a line break. start and end count UTF-16 units of the block as served; the projection counts the block stripped of ASCII whitespace at its edges with every \\n removed, as decisionProjection does.",
+      "context": {
+        "surface": "decision",
+        "tipo_atto": null,
+        "numero_atto": null,
+        "data": null,
+        "numero_articolo": null,
+        "allegato": null
+      },
+      "text": "\n  Motivazione. 𝐀 Il ricorso richiama l'art.\n2043 c.c. e Cass. civ., Sez. III, n. 1234/2020; cfr. l'art. 2 cit.\n \t",
+      "answer": {
+        "sha256": "4f31ad5323054e640bc566ac5bc8becbcc3f7a5c72f5f96ca3327c02cf564ef5",
+        "status": "ready",
+        "text_length_utf16": 115,
+        "region": {
+          "start": 0,
+          "end": 115
+        },
+        "spans": [
+          {
+            "id": "s1",
+            "group": "g1",
+            "start": 41,
+            "end": 55,
+            "projection_start": 38,
+            "projection_end": 51,
+            "text": "art.\n2043 c.c.",
+            "kind": "norma",
+            "status": "resolved",
+            "reason": null,
+            "source": "citex",
+            "norm": {
+              "tipo_atto": "codice civile",
+              "data": null,
+              "numero_atto": null,
+              "numero_articolo": "2043",
+              "allegato": null
+            },
+            "decision": null,
+            "locators": {},
+            "confidence": null,
+            "deduced": null
+          },
+          {
+            "id": "s2",
+            "group": "g2",
+            "start": 58,
+            "end": 92,
+            "projection_start": 54,
+            "projection_end": 88,
+            "text": "Cass. civ., Sez. III, n. 1234/2020",
+            "kind": "giurisprudenza",
+            "status": "identified",
+            "reason": null,
+            "source": "citex",
+            "norm": null,
+            "decision": {
+              "court": "Cassazione civile",
+              "section": "III",
+              "number": "1234",
+              "year": "2020",
+              "date": null
+            },
+            "locators": {},
+            "confidence": null,
+            "deduced": null
+          },
+          {
+            "id": "s3",
+            "group": "g3",
+            "start": 101,
+            "end": 112,
+            "projection_start": 97,
+            "projection_end": 108,
+            "text": "art. 2 cit.",
+            "kind": "rinvio",
+            "status": "unresolved",
+            "reason": "act_named_elsewhere",
+            "source": "citex",
+            "norm": null,
+            "decision": null,
+            "locators": {
+              "articles": [
+                "2"
+              ]
+            },
+            "confidence": null,
+            "deduced": null
+          }
+        ],
+        "counts": {
+          "resolved": 1,
+          "identified": 1,
+          "deduced": 0,
+          "unresolved": 1,
+          "generic": 0
+        }
+      }
     }
   ]
 }

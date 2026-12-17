@@ -29,6 +29,15 @@ export function shapeErrors(schema, value, path = '') {
 }
 
 const projected = (text) => text.replaceAll('\n', '').length;
+// A decision's block is projected stripped of ASCII whitespace at its edges, as the decisions' reader does
+// (surfaces.about): an offset in the blank before its first character projects to 0, one past its last to the end.
+const EDGE = /^[ \t\n\r\f\v]*/;
+function projector(text, surface) {
+  if (surface !== 'decision') return (end) => projected(text.slice(0, end));
+  const lead = text.match(EDGE)[0].length;
+  const body = text.slice(lead).replace(/[ \t\n\r\f\v]*$/, '');
+  return (end) => projected(body.slice(0, Math.max(0, Math.min(end - lead, body.length))));
+}
 
 export function citationErrors(contract) {
   const errors = [];
@@ -59,11 +68,12 @@ export function citationErrors(contract) {
     if (answer.sha256 !== createHash('sha256').update(text, 'utf8').digest('hex')) errors.push(`${at}: sha256 is not the text's`);
     if (answer.text_length_utf16 !== text.length) errors.push(`${at}: text_length_utf16 is not the text's`);
     const counts = { resolved: 0, identified: 0, deduced: 0, unresolved: 0, generic: 0 };
+    const project = projector(text, context.surface);
     let end = answer.region.start;
     for (const s of answer.spans) {
       const where = `${at}/${s.id}`;
       if (text.slice(s.start, s.end) !== s.text || !s.text) errors.push(`${where}: text is not the slice`);
-      if (s.projection_start !== projected(text.slice(0, s.start)) || s.projection_end !== projected(text.slice(0, s.end))) errors.push(`${where}: the projection's offsets are wrong`);
+      if (s.projection_start !== project(s.start) || s.projection_end !== project(s.end)) errors.push(`${where}: the projection's offsets are wrong`);
       if (s.start < end || s.end > answer.region.end) errors.push(`${where}: overlaps the span before it, or leaves the region`);
       end = s.end;
       const opens = s.status === 'resolved' || s.status === 'deduced';
