@@ -1,9 +1,11 @@
 // Every file of the convention and the contract reads as JSON, and golden.json's case ids are unique
 // across the file (sources/README.md). The suites of the core, the web and the MCP server check the
-// values; this checks that they can be read at all.
+// values; this checks that they can be read at all, and that contract/citations.json's examples keep
+// what the file says of them (citations.mjs).
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { citationErrors } from './citations.mjs';
 
 const root = join(fileURLToPath(new URL('.', import.meta.url)), '..', '..');
 const files = [];
@@ -43,6 +45,16 @@ if (!golden) {
       }
       seen.add(entry.id);
     }
+  }
+}
+const citations = parsed.get(join(root, 'contract', 'citations.json'));
+if (!citations) {
+  console.error('contract/citations.json is missing or unreadable');
+  bad += 1;
+} else {
+  for (const error of citationErrors(citations)) {
+    console.error(`contract/citations.json: ${error}`);
+    bad += 1;
   }
 }
 if (bad) process.exit(1);

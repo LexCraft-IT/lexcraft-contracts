@@ -1,6 +1,6 @@
 # The convention for legal sources
 
-`golden.json` says who a norm or a decision is (its identity) and how VisuaLex
+`golden.json` says who a norm or a decision is (its identity) and how LexCraft
 writes it for each use (its labels). It is the specification the owner reads and
 the fixture every suite asserts: the web app, the server, the MCP server, the
 Python API and MERL-T. Design: `docs/superpowers/specs/2026-10-04-source-convention-design.md`.
@@ -42,7 +42,7 @@ that read `norms` require `numero_articolo` and check every label with the
 article's functions, and a recital has none. Its identity is the act's CELEX with
 `~rct` and the number; the word «considerando» is always written out.
 
-`input` is the source as VisuaLex stores it: a norm is a `norma_data` (the
+`input` is the source as LexCraft stores it: a norm is a `norma_data` (the
 fields the reader and the dossier keep), a decision is a reference with the
 attributes the source gave.
 
@@ -51,6 +51,17 @@ A part of an article Normattiva splits into parts (art. 1 l. 296/2006, «1 (comm
 (`"701-800"`), the article's URN unchanged; the first part has none (`null`), so
 its identity is the article's (spec
 `docs/superpowers/specs/2026-10-29-normattiva-article-parts-design.md`, G-389).
+
+A judgment of the European Court of Human Rights (`corte` `corte_edu`) is named by its first
+application and by the day of the judgment: `input.reference` carries `numero` and `anno` (the
+application's: «43517/09» is 43517 and 2009) and `data` (`2013-01-08`), since one application can
+have several judgments. A reference without `data` is not an identity: it has no key, and its
+address is the application's (`reference_path`). The citation carries the case's name (`parti`,
+an attribute) between the date and the application, verbatim, when it is a plain one: letters,
+digits, spaces and `. ' ’ - , & ( )`, at most 120 characters, a «c.» between two words; any other
+name is left out, never trimmed, and the short label never carries it. The server takes the name from the source, never
+from a client (the design's §3.2). Design: the core's
+`docs/superpowers/specs/2026-12-12-ecthr-reader-design.md`; the identity and the address are `decided` (G-744), the labels `proposed`.
 
 Every expected value `E` is `{ "value": …, "status": … }`:
 
@@ -78,9 +89,11 @@ holding `conventions/`, and fails when it is not there.
 
 ## Changing it
 
-A new case or a changed value is a change of the convention: it goes with the
-code that makes the suites green again, in the same pull request. Flipping an
-`open` status to `decided` quotes the owner's answer in the `note`.
+A new case or a changed value is a change of the convention, and it has a class
+(the root `README.md`, «Versions»): a pull request here, then in each repository
+the code that makes its suites green again (the root `CLAUDE.md`, «How a change
+travels»). Flipping an `open` status to `decided` quotes the owner's answer in
+the `note`.
 
 ## `decision_citations`
 
@@ -103,7 +116,7 @@ Two parsers read the same words: the web palette's `decisionCitationParser.ts`, 
 keystroke in the browser, and the Python API's `/parse_decision`, which the server's
 `POST /dossiers/:id/decisions` calls (Part A of the 12 October design). Each asserts the cases whose status is `decided`, `current` or `proposed` and lists the
 open ones as skipped. `unsupported_court` (the court the API names when it recognises one
-VisuaLex has no reader for) is the API's alone. The section is kept as written (`III`, `U`), as the palette keeps it.
+LexCraft has no reader for) is the API's alone. The section is kept as written (`III`, `U`), as the palette keeps it.
 
 ## `decision_citations_in_text`
 
@@ -134,6 +147,45 @@ court has such a rule. A bare number, an act's citation, a court the app cannot 
 number give no span (`spans: []`). The words are read by the parser behind `decision_citations`; the scan is
 the web app's alone, there is no Python twin. Asserted by
 `apps/web/src/utils/__tests__/decisionCitationMatcher.test.ts`.
+
+## `measures` and `measure_citations`
+
+A measure of an independent authority (the Garante privacy, CONSOB) is not a court decision: it has
+sections of its own, as a recital has (spec
+`docs/superpowers/specs/2026-12-12-authorities-soft-law-design.md` §3). The suites that read
+`decisions` enumerate the courts, and an authority is not one.
+
+```jsonc
+"measures": [{
+  "id": "garante-112-2023", "note": "…",
+  "input": { "reference": { "autorita": "garante_privacy", "numero": "112", "data": "2023-03-30" },   // as a dossier stores it
+             "attributes": { "docweb": 9870832, "tipologia": "Prescrizioni del Garante" } },
+  "identity": { "fields": E, "key": E, "path": E, "reference_path": E },   // reference_path: a reference without the day, which the page resolves
+  "labels": { "citation": E, "short": E }
+}],
+"measure_citations": {
+  "note": "…", "today": "2026-12-12",
+  "cases": [
+    { "id": "mc-garante-number-year", "input": "Garante privacy, provv. n. 112/2023",
+      "reference": { "value": { "autorita": "garante_privacy", "numero": "112", "anno": 2023 }, "status": "proposed" } }
+  ]
+}
+```
+
+A measure is its authority, its kind where the authority numbers each kind apart (`tipo`: CONSOB's
+`delibera`, `comunicazione`, `richiamo_attenzione`), its date and its number; `numero` is a string,
+as the source writes it in upper case (`13/25`, `0117520`). The key is those fields joined by «:»; in
+a page's address a number's «/» is written «_». A document with no number is identified by what opens it and the day it bears (the owner, G-752 and
+G-753): a Garante document by its web document number (`{autorita, docweb, data}`, key
+`garante_privacy:docweb:1712680`), a CONSOB one by its page and what it is (`{autorita, pagina, genere,
+data}`, key `consob:pagina:<page>`, `genere` from a closed list). `measure_citations` are the words a lawyer writes,
+read into the reference `/fetch_measure` takes, or `null`; each case has an `id`, by which two
+versions of the file are compared. Asserted by the suites as each area adopts them (the Python API
+first: `services/visualex/tests/test_measure_model.py` for `measures`, `tests/test_measure_citation.py` for
+`measure_citations`).
+
+The labels of the Garante's measures and of CONSOB's delibere and communications are `decided` (the owner, 12
+December 2026, G-754, «Sì, vanno bene»); a warning's and a numberless document's stay `proposed`.
 
 ## `tar-seats.json`
 
@@ -188,3 +240,15 @@ when it has its number and its date (`docs/superpowers/specs/2026-10-29-document
 `services/visualex/visualex_api/tools/act_identity.py` (`tests/test_act_identity.py`), read by the
 citation linker and by `/parse_query` and `/parse_query_batch` (`identifies_act`); the web's copy
 replaces `ACT_TYPES_REQUIRING_DETAILS` when the web adopts it.
+
+## `article-spellings.json`
+
+An article with a Latin ordinal (the shared table of suffixes, `contract/pins.json`) as a lawyer
+types it in the search: «615 ter», «615ter», «615-ter», «615 - ter», «615 TER», with or without
+«art.», and the article it names, always «615-ter». A number before or after a code with no «art.»
+is the article («2043 c.c.»), since a code has no number or year of its own. «art. 2, bis» is art. 2:
+the comma parts the two words. An article that does not exist («2059 bis c.c.») is still read as
+typed: the refusal says it is missing, the reading does not correct it. The core's
+`services/visualex/tests/test_article_spellings.py` (`read_norm_query`, what `/parse_query` and
+`/parse_query_batch` read) and the web's `utils/__tests__/articleSpellings.test.ts`
+(`readNormQuery`, the search) both assert it.
