@@ -143,5 +143,184 @@
     "duodequinquagies",
     "undequinquagies",
     "quinquagies"
-  ]
+  ],
+  "study_subjects": {
+    "areas": [
+      {
+        "id": "PRIVATO",
+        "label": "Diritto privato"
+      },
+      {
+        "id": "PUBBLICO",
+        "label": "Diritto pubblico"
+      },
+      {
+        "id": "PENALE",
+        "label": "Diritto penale"
+      },
+      {
+        "id": "PROCESSO",
+        "label": "Processo e professione"
+      },
+      {
+        "id": "EUROPEO_INTERNAZIONALE",
+        "label": "Diritto europeo e internazionale"
+      },
+      {
+        "id": "TECNOLOGIE",
+        "label": "Innovazione e tecnologie"
+      },
+      {
+        "id": "FONDAMENTI",
+        "label": "Storia, teoria e altro"
+      }
+    ],
+    "subjects": [
+      {
+        "id": "DIRITTO_CIVILE",
+        "label": "Diritto civile",
+        "area": "PRIVATO"
+      },
+      {
+        "id": "DIRITTO_FAMIGLIA_SUCCESSIONI",
+        "label": "Famiglia, minori e successioni",
+        "area": "PRIVATO"
+      },
+      {
+        "id": "DIRITTO_COMMERCIALE",
+        "label": "Diritto commerciale e societario",
+        "area": "PRIVATO"
+      },
+      {
+        "id": "DIRITTO_CRISI_IMPRESA",
+        "label": "Crisi d’impresa e insolvenza",
+        "area": "PRIVATO"
+      },
+      {
+        "id": "DIRITTO_BANCARIO_FINANZIARIO",
+        "label": "Diritto bancario, finanziario e assicurativo",
+        "area": "PRIVATO"
+      },
+      {
+        "id": "DIRITTO_LAVORO",
+        "label": "Lavoro e previdenza sociale",
+        "area": "PRIVATO"
+      },
+      {
+        "id": "DIRITTO_AGRARIO",
+        "label": "Diritto agrario e alimentare",
+        "area": "PRIVATO"
+      },
+      {
+        "id": "DIRITTO_NAVIGAZIONE_TRASPORTI",
+        "label": "Navigazione e trasporti",
+        "area": "PRIVATO"
+      },
+      {
+        "id": "DIRITTO_SPORTIVO",
+        "label": "Diritto sportivo",
+        "area": "PRIVATO"
+      },
+      {
+        "id": "DIRITTO_AMMINISTRATIVO",
+        "label": "Diritto amministrativo",
+        "area": "PUBBLICO"
+      },
+      {
+        "id": "DIRITTO_COSTITUZIONALE",
+        "label": "Diritto costituzionale",
+        "area": "PUBBLICO"
+      },
+      {
+        "id": "DIRITTO_TRIBUTARIO",
+        "label": "Diritto tributario",
+        "area": "PUBBLICO"
+      },
+      {
+        "id": "DIRITTO_AMBIENTE_URBANISTICA",
+        "label": "Ambiente, urbanistica ed edilizia",
+        "area": "PUBBLICO"
+      },
+      {
+        "id": "DIRITTO_IMMIGRAZIONE",
+        "label": "Immigrazione, asilo e cittadinanza",
+        "area": "PUBBLICO"
+      },
+      {
+        "id": "DIRITTO_SANITARIO",
+        "label": "Diritto sanitario e biodiritto",
+        "area": "PUBBLICO"
+      },
+      {
+        "id": "DIRITTO_ECCLESIASTICO_CANONICO",
+        "label": "Diritto ecclesiastico e canonico",
+        "area": "PUBBLICO"
+      },
+      {
+        "id": "DIRITTO_PENALE",
+        "label": "Diritto penale",
+        "area": "PENALE"
+      },
+      {
+        "id": "DIRITTO_PROCESSUALE_CIVILE",
+        "label": "Diritto processuale civile",
+        "area": "PROCESSO"
+      },
+      {
+        "id": "DIRITTO_PROCESSUALE_PENALE",
+        "label": "Diritto processuale penale",
+        "area": "PROCESSO"
+      },
+      {
+        "id": "ORDINAMENTO_DEONTOLOGIA_FORENSE",
+        "label": "Ordinamento e deontologia forense",
+        "area": "PROCESSO"
+      },
+      {
+        "id": "DIRITTO_UNIONE_EUROPEA",
+        "label": "Diritto dell’Unione europea",
+        "area": "EUROPEO_INTERNAZIONALE"
+      },
+      {
+        "id": "DIRITTO_INTERNAZIONALE",
+        "label": "Diritto internazionale pubblico",
+        "area": "EUROPEO_INTERNAZIONALE"
+      },
+      {
+        "id": "DIRITTO_INTERNAZIONALE_PRIVATO",
+        "label": "Diritto internazionale privato",
+        "area": "EUROPEO_INTERNAZIONALE"
+      },
+      {
+        "id": "DIRITTO_COMPARATO",
+        "label": "Diritto comparato",
+        "area": "EUROPEO_INTERNAZIONALE"
+      },
+      {
+        "id": "PROPRIETA_INTELLETTUALE",
+        "label": "Proprietà intellettuale e industriale",
+        "area": "TECNOLOGIE"
+      },
+      {
+        "id": "DATI_PERSONALI_TECNOLOGIE",
+        "label": "Protezione dei dati e diritto delle tecnologie",
+        "area": "TECNOLOGIE"
+      },
+      {
+        "id": "STORIA_DEL_DIRITTO",
+        "label": "Diritto romano e storia del diritto",
+        "area": "FONDAMENTI"
+      },
+      {
+        "id": "TEORIA_DEL_DIRITTO",
+        "label": "Filosofia e teoria del diritto",
+        "area": "FONDAMENTI"
+      },
+      {
+        "id": "ALTRA_MATERIA",
+        "label": "Altra materia",
+        "area": "FONDAMENTI"
+      }
+    ]
+  }
 }
