@@ -1,18 +1,46 @@
-# lexcraft-contracts
+<p align="center">
+  <a href="https://github.com/LexCraft-IT">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LexCraft-IT/.github/main/profile/assets/logo-scuro.svg">
+      <img src="https://raw.githubusercontent.com/LexCraft-IT/.github/main/profile/assets/logo-chiaro.svg" alt="LexCraft" width="320">
+    </picture>
+  </a>
+</p>
 
-The convention for legal sources, and the contract the LexCraft repositories share: who a norm or a
-decision is and how LexCraft writes it (`sources/`), and the values, texts and paths the core, the
-web app and the MCP server each check with their own code instead of reading one another's
-(`contract/`).
+<h1 align="center">lexcraft-contracts</h1>
 
-It is mounted as a git submodule at `conventions/` in LexCraft-IT/lexcraft-core, lexcraft-web and
-lexcraft-mcp. Its history comes from the monorepo's `conventions/` folder.
+<p align="center">How LexCraft names and cites the law</p>
 
-- `sources/README.md`: the golden file and the shared case files.
-- `contract/README.md`: the generated pins, the rule-23 anchors, the Python paths.
-- `compat/`: how a change of those files is classified (below).
+**In italiano.** Che cosa identifica una norma o una sentenza, e come si scrive la sua citazione? LexCraft lo decide una volta sola, qui, in file che ogni sua parte usa come prova. Se una citazione ti sembra scritta male, [segnalalo](https://github.com/LexCraft-IT/lexcraft-contracts/issues/new/choose).
 
-Licence: MPL-2.0 (`LICENSE`).
+## What it is
+
+The convention for legal sources, and the contract the LexCraft repositories share. The core, the web app and the MCP server each check these files with their own code instead of reading one another’s.
+
+| Path | What |
+|---|---|
+| [`sources/`](sources/README.md) | who a norm or a decision is, and how LexCraft writes it: the golden file and the shared case files |
+| [`contract/`](contract/README.md) | the values, texts and paths the repositories have in common |
+| [`compat/`](compat) | how a change of those files is classified (below) |
+
+It is mounted as a git submodule at `conventions/` in [lexcraft-core](https://github.com/LexCraft-IT/lexcraft-core), [lexcraft-web](https://github.com/LexCraft-IT/lexcraft-web) and [lexcraft-mcp](https://github.com/LexCraft-IT/lexcraft-mcp).
+
+## Check it
+
+With Node installed, from the repository root:
+
+```sh
+node scripts/ci/check_files.mjs
+node --test 'compat/*.test.mjs' 'scripts/ci/*.test.mjs'
+```
+
+## Contributing
+
+Errors and ideas are welcome, in Italian or English: [open an issue](https://github.com/LexCraft-IT/lexcraft-contracts/issues/new/choose) or write in the [Discussions](https://github.com/LexCraft-IT/.github/discussions). Never post client data. Before writing code, read [how to contribute](https://github.com/LexCraft-IT/.github/blob/main/CONTRIBUTING.md); report a vulnerability [in private](https://github.com/LexCraft-IT/.github/blob/main/SECURITY.md). A change of the convention starts here, then travels to the other repositories.
+
+## Licence
+
+[Mozilla Public License 2.0](LICENSE).
 
 ## Versions
 
