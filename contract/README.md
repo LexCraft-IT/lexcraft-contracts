@@ -12,6 +12,7 @@ core's source files.
 | `legal-paths.json` | the paths the browser sends to the Python API: what the web's Vite config proxies in development and the ingress routes to the scrapers in production | written by hand, with the Python route; the web's `legalPaths.contract.test.ts` holds Vite to it, the core's `infra/ingress/paths.test.mjs` the Caddyfile |
 | `citations.json` | the citation spans the core gives for the public texts it served: the route, the shape of what it takes and answers, the enumerations, what an offset counts, examples | written by hand, with the Python route (`services/visualex`); `scripts/ci/citations.mjs` here checks the examples |
 | `article-fields.json` | what the core adds to a Normattiva article's answer (`commi`, where each comma begins: R2) and to the refusal of an article not in the act (`last_article`, `nearest_article`: C1), with examples the core's `tests/test_article_fields_contract.py` computes | written by hand, with the Python route (`services/visualex`) |
+| `measure-marks.json` | the marks on a measure of an authority: what is stored with one (the words, 32 characters on each side, the projection's SHA-256) and where it lands when the source changed its page | invented texts; every value is recomputed by `scripts/ci/marks.mjs`, which writes the rule out |
 
 How a change of these files is classified (patch, minor, major, or blocked for the two frozen
 files of rule 23) and what each class asks of the repositories: the root `README.md`, «Versions».
