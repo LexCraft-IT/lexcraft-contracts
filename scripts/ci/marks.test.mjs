@@ -21,7 +21,6 @@ test('a case changed by hand is refused', () => {
   }
 });
 
-test('an overlapping second occurrence counts as one', () => {
-  const mark = { ...markOn('aXa', 0, 'aXa'), text_hash: 'other' };
-  assert.equal(landing('..aXaXa', mark), null);
+test('what is stored on the text lands on it', () => {
+  assert.equal(landing('uno due tre', markOn('uno due tre', 4, 'due')), 4);
 });

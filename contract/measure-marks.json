@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "about": "The marks (highlights and anchored notes) on a measure of an authority: what is stored with one, and where it lands when the page is read again (design: the core's docs/superpowers/specs/2026-12-28-marks-on-every-act-design.md, G-885, G-886). Offsets and lengths are UTF-16 units of the projection: the text with every line end removed. text_hash is the SHA-256 of the projection's UTF-8. context_before and context_after are up to 32 units, one less rather than half of a surrogate pair. The rule: with the same hash the mark is at its start. With another, words and context (context_before + text + context_after, every character) at the same place put it at its start; else, found once in the whole text, they put it there; else it is listed among those not found (lands: null), and so is one with no context or no hash. The stored mark is never rewritten by being read. The texts are invented.",
+  "about": "The marks (highlights and anchored notes) on a measure of an authority: what is stored with one, and where it lands when the page is read again (design: the core's docs/superpowers/specs/2026-12-28-marks-on-every-act-design.md, G-885, G-886). Offsets and lengths are UTF-16 units of the projection: the text as served, stripped of ASCII whitespace (space, tab, \\n, \\r, \\f, \\v) at its two edges, then every \\n removed and nothing else (html_text.projection in the core). made_on and read are projections already. text_hash is the SHA-256 of the projection's UTF-8. context_before and context_after are up to 32 units, one less rather than half of a surrogate pair. The rule, in this order. A mark with any of the three missing (null; an empty context is not missing) is listed among those not found (lands: null). With the same hash it is at its start when its words are there, else listed. With another hash, words and context (context_before + text + context_after, every character) must be found exactly once in the whole text, overlapping occurrences counted apart: the mark is there, at its start or elsewhere; found never or more than once, it is listed, even when one of them stands at its start. The stored mark is never rewritten by being read. The texts are invented.",
   "cases": [
     {
       "id": "same-text",
@@ -18,7 +18,7 @@
     },
     {
       "id": "changed-after",
-      "note": "the text changed after the mark: words and context are still at the offset",
+      "note": "the text changed after the mark: words and context are found once, still at the offset",
       "made_on": "Registro dei provvedimentin. 301 del 14 maggio 2024IL GARANTE1. PremessaIl titolare stabilisce il periodo di conservazione prima di raccogliere i dati.2. ScadenzaAlla scadenza i dati sono cancellati o resi anonimi, salvo diverso obbligo di legge.3. VerificheOgni anno il titolare verifica i periodi stabiliti.",
       "mark": {
         "start": 188,
@@ -85,6 +85,48 @@
       },
       "read": "vedi anche [Comunicato del 2 dicembre 2026]Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta. Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta. Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta. ",
       "lands": null
+    },
+    {
+      "id": "repeated-one-at-the-offset",
+      "note": "four equal passages, the mark on the second, and the first is taken away: another of them now stands at the offset, so the mark is listed",
+      "made_on": "Il titolare informa gli interessati. Segue un passo da ritrovare nel testo, identico altrove. Il titolare informa gli interessati. Segue un passo da ritrovare nel testo, identico altrove. Il titolare informa gli interessati. Segue un passo da ritrovare nel testo, identico altrove. Il titolare informa gli interessati. Segue un passo da ritrovare nel testo, identico altrove. ",
+      "mark": {
+        "start": 140,
+        "text": "passo da ritrovare",
+        "context_before": "forma gli interessati. Segue un ",
+        "context_after": " nel testo, identico altrove. Il",
+        "text_hash": "0b8e115f091636625692a154ddeb51cfe4476beadc52ba563db8bef3d7a7917b"
+      },
+      "read": "Il titolare informa gli interessati. Segue un passo da ritrovare nel testo, identico altrove. Il titolare informa gli interessati. Segue un passo da ritrovare nel testo, identico altrove. Il titolare informa gli interessati. Segue un passo da ritrovare nel testo, identico altrove. ",
+      "lands": null
+    },
+    {
+      "id": "overlapping",
+      "note": "two occurrences that overlap are two",
+      "made_on": "abaaba",
+      "mark": {
+        "start": 0,
+        "text": "abaaba",
+        "context_before": "",
+        "context_after": "",
+        "text_hash": "d71f7504ba0dee48d41556a5145780d04e11f120e8571feef49bb7930b3d9a66"
+      },
+      "read": "xabaabaaba",
+      "lands": null
+    },
+    {
+      "id": "context-elsewhere",
+      "note": "the words stand at the offset with another context, and words and context are found once elsewhere: there",
+      "made_on": "Registro dei provvedimentin. 301 del 14 maggio 2024IL GARANTE1. PremessaIl titolare stabilisce il periodo di conservazione prima di raccogliere i dati.2. ScadenzaAlla scadenza i dati sono cancellati o resi anonimi, salvo diverso obbligo di legge.3. VerificheOgni anno il titolare verifica i periodi stabiliti.",
+      "mark": {
+        "start": 188,
+        "text": "cancellati o resi anonimi",
+        "context_before": "adenzaAlla scadenza i dati sono ",
+        "context_after": ", salvo diverso obbligo di legge",
+        "text_hash": "c6acb5d7552caed713c0c8963844055242823184e04fbee09d9862b6b32acb90"
+      },
+      "read": "Registro dei provvedimentin. 301 del 14 maggio 2024IL GARANTE1. PremessaIl titolare stabilisce il periodo di conservazione prima di raccogliere i dati.2. ScadenzaAlla scadenza i dati sono cancellati o resi anonimi, salvo altro obbligo di legge.3. VerificheOgni anno il titolare verifica i periodi stabiliti.2. ScadenzaAlla scadenza i dati sono cancellati o resi anonimi, salvo diverso obbligo di legge.3. VerificheOgni anno il titolare verifica i periodi stabiliti.",
+      "lands": 344
     },
     {
       "id": "context-changed",
@@ -155,6 +197,77 @@
       },
       "read": "vedi anche [Comunicato del 2 dicembre 2026]Registro dei provvedimentin. 301 del 14 maggio 2024IL GARANTE1. PremessaIl titolare stabilisce il periodo di conservazione prima di raccogliere i dati.2. ScadenzaAlla scadenza i dati sono cancellati o resi\u00a0anonimi, salvo diverso obbligo di legge.3. VerificheOgni anno il titolare verifica i periodi stabiliti.",
       "lands": null
+    },
+    {
+      "id": "whole-text",
+      "note": "a mark on the whole text has two empty contexts: empty is not missing",
+      "made_on": "Testo breve di prova.",
+      "mark": {
+        "start": 0,
+        "text": "Testo breve di prova.",
+        "context_before": "",
+        "context_after": "",
+        "text_hash": "3e49c7955eb87aeff804b7d9e6dbb3adcb9c017c513aeb73f8e0a2a02059f873"
+      },
+      "read": "vedi anche [Comunicato del 2 dicembre 2026]Testo breve di prova.",
+      "lands": 43
+    },
+    {
+      "id": "no-hash",
+      "note": "a part missing (null): listed",
+      "made_on": "Registro dei provvedimentin. 301 del 14 maggio 2024IL GARANTE1. PremessaIl titolare stabilisce il periodo di conservazione prima di raccogliere i dati.2. ScadenzaAlla scadenza i dati sono cancellati o resi anonimi, salvo diverso obbligo di legge.3. VerificheOgni anno il titolare verifica i periodi stabiliti.",
+      "mark": {
+        "start": 188,
+        "text": "cancellati o resi anonimi",
+        "context_before": "adenzaAlla scadenza i dati sono ",
+        "context_after": ", salvo diverso obbligo di legge",
+        "text_hash": null
+      },
+      "read": "Registro dei provvedimentin. 301 del 14 maggio 2024IL GARANTE1. PremessaIl titolare stabilisce il periodo di conservazione prima di raccogliere i dati.2. ScadenzaAlla scadenza i dati sono cancellati o resi anonimi, salvo diverso obbligo di legge.3. VerificheOgni anno il titolare verifica i periodi stabiliti.",
+      "lands": null
+    },
+    {
+      "id": "no-context",
+      "note": "a part missing (null): listed",
+      "made_on": "Registro dei provvedimentin. 301 del 14 maggio 2024IL GARANTE1. PremessaIl titolare stabilisce il periodo di conservazione prima di raccogliere i dati.2. ScadenzaAlla scadenza i dati sono cancellati o resi anonimi, salvo diverso obbligo di legge.3. VerificheOgni anno il titolare verifica i periodi stabiliti.",
+      "mark": {
+        "start": 188,
+        "text": "cancellati o resi anonimi",
+        "context_before": null,
+        "context_after": null,
+        "text_hash": "c6acb5d7552caed713c0c8963844055242823184e04fbee09d9862b6b32acb90"
+      },
+      "read": "vedi anche [Comunicato del 2 dicembre 2026]Registro dei provvedimentin. 301 del 14 maggio 2024IL GARANTE1. PremessaIl titolare stabilisce il periodo di conservazione prima di raccogliere i dati.2. ScadenzaAlla scadenza i dati sono cancellati o resi anonimi, salvo diverso obbligo di legge.3. VerificheOgni anno il titolare verifica i periodi stabiliti.",
+      "lands": null
+    },
+    {
+      "id": "no-context-same-text",
+      "note": "a part missing (null): listed, even on the same text",
+      "made_on": "Registro dei provvedimentin. 301 del 14 maggio 2024IL GARANTE1. PremessaIl titolare stabilisce il periodo di conservazione prima di raccogliere i dati.2. ScadenzaAlla scadenza i dati sono cancellati o resi anonimi, salvo diverso obbligo di legge.3. VerificheOgni anno il titolare verifica i periodi stabiliti.",
+      "mark": {
+        "start": 188,
+        "text": "cancellati o resi anonimi",
+        "context_before": null,
+        "context_after": ", salvo diverso obbligo di legge",
+        "text_hash": "c6acb5d7552caed713c0c8963844055242823184e04fbee09d9862b6b32acb90"
+      },
+      "read": "Registro dei provvedimentin. 301 del 14 maggio 2024IL GARANTE1. PremessaIl titolare stabilisce il periodo di conservazione prima di raccogliere i dati.2. ScadenzaAlla scadenza i dati sono cancellati o resi anonimi, salvo diverso obbligo di legge.3. VerificheOgni anno il titolare verifica i periodi stabiliti.",
+      "lands": null
+    },
+    {
+      "id": "misplaced",
+      "note": "the same text, and the words are not at their start: listed (a mark no client should have stored; its context is not the text’s)",
+      "made_on": "Registro dei provvedimentin. 301 del 14 maggio 2024IL GARANTE1. PremessaIl titolare stabilisce il periodo di conservazione prima di raccogliere i dati.2. ScadenzaAlla scadenza i dati sono cancellati o resi anonimi, salvo diverso obbligo di legge.3. VerificheOgni anno il titolare verifica i periodi stabiliti.",
+      "mark": {
+        "start": 3,
+        "text": "cancellati o resi anonimi",
+        "context_before": "adenzaAlla scadenza i dati sono ",
+        "context_after": ", salvo diverso obbligo di legge",
+        "text_hash": "c6acb5d7552caed713c0c8963844055242823184e04fbee09d9862b6b32acb90"
+      },
+      "read": "Registro dei provvedimentin. 301 del 14 maggio 2024IL GARANTE1. PremessaIl titolare stabilisce il periodo di conservazione prima di raccogliere i dati.2. ScadenzaAlla scadenza i dati sono cancellati o resi anonimi, salvo diverso obbligo di legge.3. VerificheOgni anno il titolare verifica i periodi stabiliti.",
+      "lands": null,
+      "misplaced": true
     },
     {
       "id": "surrogate-pair",

@@ -21,10 +21,9 @@ export function markOn(projection, start, text) {
 
 /** Where a mark lands in the text being read, or null: listed with those not found. */
 export function landing(projection, mark) {
+  if ([mark.context_before, mark.context_after, mark.text_hash].some((part) => typeof part !== 'string')) return null;
   if (sha256(projection) === mark.text_hash) return projection.startsWith(mark.text, mark.start) ? mark.start : null;
   const words = mark.context_before + mark.text + mark.context_after;
-  const at = mark.start - mark.context_before.length;
-  if (at >= 0 && projection.startsWith(words, at)) return mark.start;
   const first = projection.indexOf(words);
   if (first === -1 || projection.indexOf(words, first + 1) !== -1) return null;
   return first + mark.context_before.length;
@@ -39,8 +38,11 @@ export function markErrors(file) {
     seen.add(entry.id);
     if (entry.made_on.includes('\n') || entry.read.includes('\n')) wrong('a projection holds no line end');
     const { start, text } = entry.mark;
-    if (!text || entry.made_on.slice(start, start + text.length) !== text) wrong('the words are not at their start');
-    if (JSON.stringify(entry.mark) !== JSON.stringify(markOn(entry.made_on, start, text))) wrong('the context or the hash is not the text’s');
+    if (!text || (entry.misplaced !== true && entry.made_on.slice(start, start + text.length) !== text)) wrong('the words are not at their start');
+    // a mark with a part missing (null) is a case too: what it does hold is still the text's
+    const whole = markOn(entry.made_on, start, text);
+    const held = Object.fromEntries(Object.entries(whole).map(([key, value]) => [key, entry.mark[key] === null ? null : value]));
+    if (entry.misplaced !== true && JSON.stringify(entry.mark) !== JSON.stringify(held)) wrong('the context or the hash is not the text’s');
     if (landing(entry.read, entry.mark) !== entry.lands) wrong('`lands` is not what the rule gives');
   }
   if (seen.size === 0) errors.push('no case');
