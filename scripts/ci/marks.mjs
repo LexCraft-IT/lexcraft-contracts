@@ -36,7 +36,9 @@ export function markErrors(file) {
     const wrong = (what) => errors.push(`${entry.id}: ${what}`);
     if (seen.has(entry.id)) wrong('the id appears twice');
     seen.add(entry.id);
-    if (entry.made_on.includes('\n') || entry.read.includes('\n')) wrong('a projection holds no line end');
+    for (const text of [entry.made_on, entry.read]) {
+      if (/\n|^[ \t\r\f\v]|[ \t\r\f\v]$/.test(text)) wrong('not a projection: it holds a line end, or ASCII whitespace at an edge');
+    }
     const { start, text } = entry.mark;
     if (!text || (entry.misplaced !== true && entry.made_on.slice(start, start + text.length) !== text)) wrong('the words are not at their start');
     // a mark with a part missing (null) is a case too: what it does hold is still the text's

@@ -14,6 +14,8 @@ test('a case changed by hand is refused', () => {
     (c) => { c.mark.text_hash = '0'.repeat(64); },
     (c) => { c.mark.context_after += 'x'; },
     (c) => { c.mark.start += 1; },
+    (c) => { c.read += ' '; },
+    (c) => { c.made_on = `\n${c.made_on}`; },
   ]) {
     const changed = copy();
     change(changed.cases[0]);

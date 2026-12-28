@@ -45,6 +45,20 @@
       "lands": 231
     },
     {
+      "id": "moved-back",
+      "note": "a line taken away from above: found once, before its old place",
+      "made_on": "vedi anche [Comunicato del 2 dicembre 2026]Registro dei provvedimentin. 301 del 14 maggio 2024IL GARANTE1. PremessaIl titolare stabilisce il periodo di conservazione prima di raccogliere i dati.2. ScadenzaAlla scadenza i dati sono cancellati o resi anonimi, salvo diverso obbligo di legge.3. VerificheOgni anno il titolare verifica i periodi stabiliti.",
+      "mark": {
+        "start": 231,
+        "text": "cancellati o resi anonimi",
+        "context_before": "adenzaAlla scadenza i dati sono ",
+        "context_after": ", salvo diverso obbligo di legge",
+        "text_hash": "b5357a16f344f95f0a321a61b860406e2bf4d6f05023fb20c45f67d985ba5f60"
+      },
+      "read": "Registro dei provvedimentin. 301 del 14 maggio 2024IL GARANTE1. PremessaIl titolare stabilisce il periodo di conservazione prima di raccogliere i dati.2. ScadenzaAlla scadenza i dati sono cancellati o resi anonimi, salvo diverso obbligo di legge.3. VerificheOgni anno il titolare verifica i periodi stabiliti.",
+      "lands": 188
+    },
+    {
       "id": "at-the-start",
       "note": "words at the start of the text have no context before them",
       "made_on": "Registro dei provvedimentin. 301 del 14 maggio 2024IL GARANTE1. PremessaIl titolare stabilisce il periodo di conservazione prima di raccogliere i dati.2. ScadenzaAlla scadenza i dati sono cancellati o resi anonimi, salvo diverso obbligo di legge.3. VerificheOgni anno il titolare verifica i periodi stabiliti.",
@@ -75,43 +89,43 @@
     {
       "id": "repeated",
       "note": "words and context repeat and none is at the offset: listed, never guessed",
-      "made_on": "Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta. Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta. Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta. ",
+      "made_on": "Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta. Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta. Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta.",
       "mark": {
         "start": 50,
         "text": "trenta giorni",
         "context_before": "e informa gli interessati entro ",
         "context_after": " dalla richiesta ricevuta. Art. ",
-        "text_hash": "08fff517618ecd3a4a8cfd09d125cf94933673aab0d65ef46c312d6918bc1532"
+        "text_hash": "3229e93c283174ad08b9b02c168a87253168e610f7072d3e75e4eb3df80a55b0"
       },
-      "read": "vedi anche [Comunicato del 2 dicembre 2026]Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta. Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta. Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta. ",
+      "read": "vedi anche [Comunicato del 2 dicembre 2026]Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta. Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta. Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta.",
       "lands": null
     },
     {
       "id": "repeated-same-text",
       "note": "the same text: at its start, however often the passage repeats",
-      "made_on": "Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta. Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta. Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta. ",
+      "made_on": "Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta. Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta. Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta.",
       "mark": {
         "start": 50,
         "text": "trenta giorni",
         "context_before": "e informa gli interessati entro ",
         "context_after": " dalla richiesta ricevuta. Art. ",
-        "text_hash": "08fff517618ecd3a4a8cfd09d125cf94933673aab0d65ef46c312d6918bc1532"
+        "text_hash": "3229e93c283174ad08b9b02c168a87253168e610f7072d3e75e4eb3df80a55b0"
       },
-      "read": "Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta. Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta. Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta. ",
+      "read": "Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta. Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta. Art. 1. Il titolare informa gli interessati entro trenta giorni dalla richiesta ricevuta.",
       "lands": 50
     },
     {
       "id": "repeated-one-at-the-offset",
       "note": "four equal passages, the mark on the second, and the first is taken away: another of them now stands at the offset, so the mark is listed",
-      "made_on": "Il titolare informa gli interessati. Segue un passo da ritrovare nel testo, identico altrove. Il titolare informa gli interessati. Segue un passo da ritrovare nel testo, identico altrove. Il titolare informa gli interessati. Segue un passo da ritrovare nel testo, identico altrove. Il titolare informa gli interessati. Segue un passo da ritrovare nel testo, identico altrove. ",
+      "made_on": "Il titolare informa gli interessati. Segue un passo da ritrovare nel testo, identico altrove. Il titolare informa gli interessati. Segue un passo da ritrovare nel testo, identico altrove. Il titolare informa gli interessati. Segue un passo da ritrovare nel testo, identico altrove. Il titolare informa gli interessati. Segue un passo da ritrovare nel testo, identico altrove.",
       "mark": {
         "start": 140,
         "text": "passo da ritrovare",
         "context_before": "forma gli interessati. Segue un ",
         "context_after": " nel testo, identico altrove. Il",
-        "text_hash": "0b8e115f091636625692a154ddeb51cfe4476beadc52ba563db8bef3d7a7917b"
+        "text_hash": "ca135c675b3373a1c5833c959d2c5e4718725726ec9a949408372540d1531714"
       },
-      "read": "Il titolare informa gli interessati. Segue un passo da ritrovare nel testo, identico altrove. Il titolare informa gli interessati. Segue un passo da ritrovare nel testo, identico altrove. Il titolare informa gli interessati. Segue un passo da ritrovare nel testo, identico altrove. ",
+      "read": "Il titolare informa gli interessati. Segue un passo da ritrovare nel testo, identico altrove. Il titolare informa gli interessati. Segue un passo da ritrovare nel testo, identico altrove. Il titolare informa gli interessati. Segue un passo da ritrovare nel testo, identico altrove.",
       "lands": null
     },
     {
@@ -266,6 +280,20 @@
         "text_hash": "c6acb5d7552caed713c0c8963844055242823184e04fbee09d9862b6b32acb90"
       },
       "read": "vedi anche [Comunicato del 2 dicembre 2026]Registro dei provvedimentin. 301 del 14 maggio 2024IL GARANTE1. PremessaIl titolare stabilisce il periodo di conservazione prima di raccogliere i dati.2. ScadenzaAlla scadenza i dati sono cancellati o resi anonimi, salvo diverso obbligo di legge.3. VerificheOgni anno il titolare verifica i periodi stabiliti.",
+      "lands": null
+    },
+    {
+      "id": "no-context-after",
+      "note": "a part missing (null): listed",
+      "made_on": "Registro dei provvedimentin. 301 del 14 maggio 2024IL GARANTE1. PremessaIl titolare stabilisce il periodo di conservazione prima di raccogliere i dati.2. ScadenzaAlla scadenza i dati sono cancellati o resi anonimi, salvo diverso obbligo di legge.3. VerificheOgni anno il titolare verifica i periodi stabiliti.",
+      "mark": {
+        "start": 188,
+        "text": "cancellati o resi anonimi",
+        "context_before": "adenzaAlla scadenza i dati sono ",
+        "context_after": null,
+        "text_hash": "c6acb5d7552caed713c0c8963844055242823184e04fbee09d9862b6b32acb90"
+      },
+      "read": "Registro dei provvedimentin. 301 del 14 maggio 2024IL GARANTE1. PremessaIl titolare stabilisce il periodo di conservazione prima di raccogliere i dati.2. ScadenzaAlla scadenza i dati sono cancellati o resi anonimi, salvo diverso obbligo di legge.3. VerificheOgni anno il titolare verifica i periodi stabiliti.",
       "lands": null
     },
     {
