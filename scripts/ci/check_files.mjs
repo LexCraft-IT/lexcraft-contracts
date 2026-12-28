@@ -6,6 +6,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { citationErrors } from './citations.mjs';
+import { markErrors } from './marks.mjs';
 
 const root = join(fileURLToPath(new URL('.', import.meta.url)), '..', '..');
 const files = [];
@@ -54,6 +55,16 @@ if (!citations) {
 } else {
   for (const error of citationErrors(citations)) {
     console.error(`contract/citations.json: ${error}`);
+    bad += 1;
+  }
+}
+const marks = parsed.get(join(root, 'contract', 'measure-marks.json'));
+if (!marks) {
+  console.error('contract/measure-marks.json is missing or unreadable');
+  bad += 1;
+} else {
+  for (const error of markErrors(marks)) {
+    console.error(`contract/measure-marks.json: ${error}`);
     bad += 1;
   }
 }

@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "about": "The key of the marks on a measure of an authority: the page its text was read from, never the measure's identity, since two pages of the Garante's can bear one register number and one day (design: the core's docs/superpowers/specs/2026-12-28-marks-on-every-act-design.md §3, G-885). Each case is a key and the page it reads back to; null = refused. Stored on the wire as a decision's, <key>::art:: with no article. The keys of articles are in norm-keys.json, those of decisions in decision-keys.json. A CONSOB page has no case yet: until its own step every key that begins with consob: is refused, and no suite pins it.",
+  "cases": [
+    {
+      "id": "garante",
+      "key": "garante_privacy:docweb:9870832",
+      "page": {
+        "autorita": "garante_privacy",
+        "docweb": 9870832
+      }
+    },
+    {
+      "id": "garante-smallest",
+      "key": "garante_privacy:docweb:1",
+      "page": {
+        "autorita": "garante_privacy",
+        "docweb": 1
+      }
+    },
+    {
+      "id": "garante-largest",
+      "key": "garante_privacy:docweb:99999999",
+      "page": {
+        "autorita": "garante_privacy",
+        "docweb": 99999999
+      }
+    },
+    {
+      "id": "garante-too-large",
+      "key": "garante_privacy:docweb:100000000",
+      "page": null
+    },
+    {
+      "id": "garante-zero",
+      "key": "garante_privacy:docweb:0",
+      "page": null
+    },
+    {
+      "id": "garante-leading-zero",
+      "key": "garante_privacy:docweb:09870832",
+      "page": null
+    },
+    {
+      "id": "garante-not-a-number",
+      "key": "garante_privacy:docweb:abc",
+      "page": null
+    },
+    {
+      "id": "garante-no-number",
+      "key": "garante_privacy:docweb:",
+      "page": null
+    },
+    {
+      "id": "garante-trailing",
+      "key": "garante_privacy:docweb:9870832:1",
+      "page": null
+    },
+    {
+      "id": "garante-space",
+      "key": "garante_privacy:docweb:9870832 ",
+      "page": null
+    },
+    {
+      "id": "garante-line-end",
+      "key": "garante_privacy:docweb:9870832\n",
+      "page": null
+    },
+    {
+      "id": "garante-other-digits",
+      "key": "garante_privacy:docweb:١٢",
+      "page": null
+    },
+    {
+      "id": "garante-upper-case",
+      "key": "GARANTE_PRIVACY:docweb:9870832",
+      "page": null
+    },
+    {
+      "id": "garante-identity",
+      "key": "garante_privacy:2023-03-30:112",
+      "page": null
+    },
+    {
+      "id": "decision",
+      "key": "cassazione:civile:31310:2024",
+      "page": null
+    },
+    {
+      "id": "article",
+      "key": "codice-civile--2043",
+      "page": null
+    },
+    {
+      "id": "empty",
+      "key": "",
+      "page": null
+    }
+  ]
+}

@@ -213,6 +213,13 @@ the star apart in `star`) or the Italian reason it is refused; the server's
 `apps/server/src/schemas/recitalEntry.ts` asserts it, and the web's `utils/sources/recitalEntry.ts`
 will (PR 4b of the plan).
 
+## `mark-keys.json`
+
+The key of the marks on a measure of an authority, read back to the page it names (`null`: refused). It is the page
+the text was read from and not the measure's identity: two pages of the Garante's can bear one register number and
+one day. CONSOB's keys are refused until its own step, and no case pins them. Where such a mark lands:
+`contract/measure-marks.json`.
+
 ## `decision-keys.json`
 
 A decision's key (`cassazione:civile:99999:2024`, `corte_costituzionale:99999:2020`) read back to
